@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
-  <title>VISION EYEWEAR | Create Account</title>
+  <meta name="description" content="VISION EYEWEAR — Clarity. Character. Confidence.">
+  <title>VISION EYEWEAR | Your Account</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,10 +144,17 @@
       margin-top: 7px;
     }
 
-    .main-btn:hover {
+    .main-btn:hover:not(:disabled) {
       background: #a18a65;
       border-color: #a18a65;
       transform: translateY(-2px);
+    }
+
+    .main-btn:disabled,
+    .google-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .divider {
@@ -177,14 +185,32 @@
       transition: .25s;
     }
 
-    .google-btn:hover { background: #f7f5f1; }
+    .google-btn:hover:not(:disabled) {
+      background: #f7f5f1;
+      border-color: #a18a65;
+    }
 
     .message {
+      display: none;
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.6;
       margin-top: 15px;
-      min-height: 18px;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+    }
+
+    .message.show { display: block; }
+
+    .message.error {
       color: #a14d3e;
+      background: #fff3f0;
+      border-color: #f0d8d1;
+    }
+
+    .message.success {
+      color: #39734b;
+      background: #eff8f0;
+      border-color: #d2e9d6;
     }
 
     .bottom {
@@ -200,6 +226,8 @@
       text-decoration: none;
     }
 
+    .bottom a:hover, .back a:hover { text-decoration: underline; }
+
     .back {
       margin-top: 25px;
       text-align: center;
@@ -212,6 +240,7 @@
     }
 
     @media(max-width: 760px) {
+      body { padding: 15px; }
       .container { grid-template-columns: 1fr; max-width: 480px; }
       .visual { min-height: 230px; padding: 25px; }
       .visual h1 { font-size: 38px; }
@@ -233,13 +262,15 @@
 
     <section class="form-side">
       <div class="eyebrow">WELCOME TO VISION</div>
-      <h2>Create Account</h2>
-      <p class="subtitle">Join VISION EYEWEAR and discover a new perspective on style.</p>
+      <h2 id="formTitle">Create Account</h2>
+      <p class="subtitle" id="formSubtitle">
+        Join VISION EYEWEAR and discover a new perspective on style.
+      </p>
 
-      <form id="signupForm">
-        <div class="field">
+      <form id="authForm">
+        <div class="field" id="nameField">
           <label for="name">FULL NAME</label>
-          <input id="name" type="text" placeholder="Your full name" autocomplete="name" required>
+          <input id="name" type="text" placeholder="Your full name" autocomplete="name">
         </div>
 
         <div class="field">
@@ -252,12 +283,14 @@
           <input id="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
         </div>
 
-        <div class="field">
+        <div class="field" id="confirmField">
           <label for="confirmPassword">CONFIRM PASSWORD</label>
-          <input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" required>
+          <input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password">
         </div>
 
-        <button class="main-btn" id="signupButton" type="submit">CREATE ACCOUNT</button>
+        <button class="main-btn" id="submitButton" type="submit">
+          CREATE ACCOUNT
+        </button>
       </form>
 
       <div class="divider">OR CONTINUE WITH</div>
@@ -268,12 +301,15 @@
 
       <p class="message" id="message" role="status" aria-live="polite"></p>
 
-      <div class="bottom">
-        Already have an account? <a href="#" id="loginLink">Sign in</a>
+      <div class="bottom" id="bottomText">
+        Already have an account?
+        <a href="#" id="modeLink">Sign in</a>
       </div>
 
       <div class="back">
-        <a href="https://sites.google.com/view/joylen-faye-n-sacol/home">← BACK TO WEBSITE</a>
+        <a href="https://sites.google.com/view/joylen-faye-n-sacol/home">
+          ← BACK TO WEBSITE
+        </a>
       </div>
     </section>
   </main>
