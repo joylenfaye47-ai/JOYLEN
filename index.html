@@ -2,881 +2,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f2ec">
-<meta name="description" content="VISION EYESWEAR — Discover timeless eyewear designed for modern vision.">
-<title>VISION EYESWEAR | See Beyond</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --cream: #f5f2ec;
-  --white: #fffefa;
-  --dark: #20201e;
-  --muted: #77736c;
-  --gold: #a58a5c;
-  --line: #ded9cf;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button {
-  font: inherit;
-}
-
-.container {
-  width: min(1180px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-header {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  background: rgba(245,242,236,.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(32,32,30,.08);
-}
-
-.navbar {
-  height: 86px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  letter-spacing: 5px;
-  font-weight: 600;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 38px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-.nav-cta {
-  background: var(--dark);
-  color: white;
-  padding: 15px 23px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.nav-cta:hover {
-  background: var(--gold);
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 27px;
-  cursor: pointer;
-  color: var(--dark);
-}
-
-/* HERO */
-.hero {
-  min-height: 780px;
-  padding-top: 86px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  position: relative;
-}
-
-.hero-content {
-  padding: 80px 0 80px max(5vw, calc((100vw - 1180px) / 2));
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-  font-weight: 700;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(54px, 6vw, 88px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -2px;
-  max-width: 600px;
-}
-
-.hero h1 em {
-  color: var(--gold);
-  font-weight: 400;
-}
-
-.hero-description {
-  color: var(--muted);
-  line-height: 1.9;
-  font-size: 14px;
-  max-width: 390px;
-  margin: 28px 0 36px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.primary-btn {
-  display: inline-block;
-  background: var(--dark);
-  color: white;
-  padding: 18px 29px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.primary-btn:hover {
-  background: var(--gold);
-  transform: translateY(-3px);
-}
-
-.text-link {
-  font-size: 10px;
-  letter-spacing: 2px;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 7px;
-}
-
-.hero-image {
-  height: 694px;
-  position: relative;
-  overflow: hidden;
-  margin: 0 5% 0 0;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.hero-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(245,242,236,.12), transparent 35%);
-}
-
-/* INTRO STRIP */
-.intro-strip {
-  background: var(--dark);
-  color: var(--cream);
-  padding: 25px 0;
-}
-
-.strip-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.strip-inner span {
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-/* COLLECTION */
-.section {
-  padding: 115px 0;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.section-heading .eyebrow {
-  margin-bottom: 17px;
-}
-
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 4vw, 57px);
-  font-weight: 400;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 15px;
-}
-
-.collection-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-.collection-card {
-  position: relative;
-  overflow: hidden;
-  background: #e7e1d7;
-}
-
-.collection-card img {
-  width: 100%;
-  height: 410px;
-  object-fit: cover;
-  display: block;
-  transition: transform .7s;
-}
-
-.collection-card:hover img {
-  transform: scale(1.06);
-}
-
-.collection-info {
-  padding: 23px 5px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.collection-info h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 400;
-}
-
-.collection-info span {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-/* STORY */
-.story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #e9e4da;
-  align-items: center;
-}
-
-.story-image {
-  min-height: 620px;
-  overflow: hidden;
-}
-
-.story-image img {
-  width: 100%;
-  height: 100%;
-  min-height: 620px;
-  object-fit: cover;
-  display: block;
-}
-
-.story-content {
-  padding: 80px clamp(35px, 8vw, 120px);
-}
-
-.story-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 4vw, 60px);
-  font-weight: 400;
-  line-height: 1.15;
-  margin-bottom: 25px;
-}
-
-.story-content p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
-  margin-bottom: 30px;
-}
-
-/* CATEGORIES */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-}
-
-.category-card {
-  min-height: 370px;
-  position: relative;
-  overflow: hidden;
-}
-
-.category-card img {
-  width: 100%;
-  height: 370px;
-  object-fit: cover;
-  display: block;
-  transition: .7s;
-}
-
-.category-card:hover img {
-  transform: scale(1.05);
-}
-
-.category-label {
-  position: absolute;
-  bottom: 25px;
-  left: 25px;
-  background: var(--white);
-  padding: 18px 25px;
-}
-
-.category-label h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.category-label p {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-top: 5px;
-}
-
-/* QUOTE */
-.quote-section {
-  background: var(--dark);
-  color: var(--cream);
-  text-align: center;
-  padding: 105px 20px;
-}
-
-.quote-section h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(34px, 4vw, 55px);
-  font-weight: 400;
-  max-width: 850px;
-  margin: auto;
-  line-height: 1.35;
-}
-
-.quote-section p {
-  color: #b7aa94;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-top: 28px;
-}
-
-/* NEWSLETTER */
-.newsletter {
-  text-align: center;
-  padding: 100px 20px;
-}
-
-.newsletter h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 45px;
-  font-weight: 400;
-}
-
-.newsletter p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 15px 0 28px;
-}
-
-.newsletter .primary-btn {
-  border: none;
-  cursor: pointer;
-}
-
-/* FOOTER */
-footer {
-  background: #1b1b19;
-  color: var(--cream);
-  padding: 65px 0 25px;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
-  padding-bottom: 50px;
-}
-
-.footer-brand h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  letter-spacing: 4px;
-  font-weight: 400;
-}
-
-.footer-brand p {
-  color: #aaa49a;
-  font-size: 12px;
-  margin-top: 13px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 30px;
-  flex-wrap: wrap;
-}
-
-.footer-links a {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #c8c1b5;
-}
-
-.footer-links a:hover {
-  color: var(--gold);
-}
-
-.footer-bottom {
-  border-top: 1px solid #393833;
-  padding-top: 22px;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  color: #918c82;
-  font-size: 10px;
-}
-
-/* REVEAL ANIMATION */
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE */
-@media (max-width: 850px) {
-  .navbar {
-    height: 75px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    padding: 30px;
-    background: var(--cream);
-    flex-direction: column;
-    gap: 25px;
-    border-top: 1px solid var(--line);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 75px;
-  }
-
-  .hero-content {
-    padding: 75px 7% 55px;
-  }
-
-  .hero-image {
-    height: 480px;
-    margin: 0 5% 35px;
-  }
-
-  .collection-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .story {
-    grid-template-columns: 1fr;
-  }
-
-  .story-image,
-  .story-image img {
-    min-height: 430px;
-    height: 430px;
-  }
-
-  .story-content {
-    padding: 65px 8%;
-  }
-}
-
-@media (max-width: 560px) {
-  .logo {
-    font-size: 22px;
-  }
-
-  .hero h1 {
-    font-size: 55px;
-  }
-
-  .hero-image {
-    height: 380px;
-  }
-
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .strip-inner {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .collection-grid,
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .collection-card img {
-    height: 370px;
-  }
-
-  .category-card,
-  .category-card img {
-    height: 310px;
-    min-height: 310px;
-  }
-
-  .section {
-    padding: 75px 0;
-  }
-
-  .newsletter h2 {
-    font-size: 36px;
-  }
-
-  .footer-links {
-    gap: 20px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>VISION EYEWEAR | Create Account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #f4f1eb;
+      color: #171717;
+      font-family: 'DM Sans', sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 25px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      overflow: hidden;
+      border-radius: 5px;
+      box-shadow: 0 25px 80px #00000016;
+      animation: appear .8s ease both;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 650px;
+      background:
+        linear-gradient(#00000025, #00000075),
+        url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px;
+      color: white;
+    }
+
+    .brand {
+      font-size: 13px;
+      letter-spacing: 5px;
+      font-weight: 700;
+    }
+
+    .visual h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 60px);
+      line-height: 1.08;
+      font-weight: 500;
+      max-width: 400px;
+    }
+
+    .visual p {
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-top: 17px;
+      text-transform: uppercase;
+    }
+
+    .form-side {
+      padding: 55px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #a18a65;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 39px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 13px;
+      border: 1px solid #dedbd5;
+      background: #faf9f6;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    input:focus {
+      border-color: #a18a65;
+      background: white;
+      box-shadow: 0 0 0 3px #a18a6515;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 16px;
+      background: #171717;
+      color: white;
+      border: 1px solid #171717;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      transition: .3s;
+      margin-top: 7px;
+    }
+
+    .main-btn:hover {
+      background: #a18a65;
+      border-color: #a18a65;
+      transform: translateY(-2px);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #999;
+      font-size: 10px;
+      margin: 22px 0;
+    }
+
+    .divider:before, .divider:after {
+      content: "";
+      height: 1px;
+      background: #e7e4df;
+      flex: 1;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 14px;
+      background: white;
+      border: 1px solid #dedbd5;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .google-btn:hover { background: #f7f5f1; }
+
+    .message {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 15px;
+      min-height: 18px;
+      color: #a14d3e;
+    }
+
+    .bottom {
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      margin-top: 24px;
+    }
+
+    .bottom a, .back a {
+      color: #9a8057;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 760px) {
+      .container { grid-template-columns: 1fr; max-width: 480px; }
+      .visual { min-height: 230px; padding: 25px; }
+      .visual h1 { font-size: 38px; }
+      .form-side { padding: 38px 27px; }
+      h2 { font-size: 34px; }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="container">
+    <section class="visual">
+      <div class="brand">VISION EYEWEAR</div>
+      <div>
+        <h1>See the world differently.</h1>
+        <p>Clarity. Character. Confidence.</p>
+      </div>
+    </section>
 
-<header>
-  <div class="container navbar">
-    <a href="#home" class="logo">VISION<span>.</span></a>
+    <section class="form-side">
+      <div class="eyebrow">WELCOME TO VISION</div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Join VISION EYEWEAR and discover a new perspective on style.</p>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-      ☰
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">HOME</a></li>
-      <li><a href="#collection">COLLECTION</a></li>
-      <li><a href="#story">OUR STORY</a></li>
-      <li><a href="#categories">EYEWEAR</a></li>
-      <li><a href="signup.html" class="nav-cta">SIGN UP NOW</a></li>
-    </ul>
-  </div>
-</header>
-
-<main>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <p class="eyebrow">THE ART OF SEEING</p>
-
-    <h1>See the world <em>differently.</em></h1>
-
-    <p class="hero-description">
-      More than an accessory. A reflection of who you are.
-      Discover thoughtfully designed eyewear that brings
-      timeless style and modern vision together.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#collection" class="primary-btn">EXPLORE COLLECTION</a>
-      <a href="#story" class="text-link">DISCOVER OUR STORY</a>
-    </div>
-  </div>
-
-  <div class="hero-image">
-    <img
-      src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=90"
-      alt="Elegant sunglasses editorial"
-    >
-  </div>
-</section>
-
-<!-- BRAND STRIP -->
-<section class="intro-strip">
-  <div class="container strip-inner">
-    <span>TIMELESS DESIGN</span>
-    <span>—</span>
-    <span>EVERYDAY CONFIDENCE</span>
-    <span>—</span>
-    <span>MODERN VISION</span>
-  </div>
-</section>
-
-<!-- COLLECTION -->
-<section class="section" id="collection">
-  <div class="container">
-    <div class="section-heading reveal">
-      <p class="eyebrow">CURATED FOR YOU</p>
-      <h2>The Collection</h2>
-      <p>Distinctive silhouettes. Effortless expression.</p>
-    </div>
-
-    <div class="collection-grid">
-
-      <article class="collection-card reveal">
-        <img
-          src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85"
-          alt="Classic sunglasses"
-          loading="lazy"
-        >
-        <div class="collection-info">
-          <h3>The Classics</h3>
-          <span>01 / ICONIC</span>
+      <form id="signupForm">
+        <div class="field">
+          <label for="name">FULL NAME</label>
+          <input id="name" type="text" placeholder="Your full name" autocomplete="name" required>
         </div>
-      </article>
 
-      <article class="collection-card reveal">
-        <img
-          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85"
-          alt="Modern eyewear editorial"
-          loading="lazy"
-        >
-        <div class="collection-info">
-          <h3>Modern Frames</h3>
-          <span>02 / REFINED</span>
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
         </div>
-      </article>
 
-      <article class="collection-card reveal">
-        <img
-          src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=900&q=85"
-          alt="Contemporary eyewear"
-          loading="lazy"
-        >
-        <div class="collection-info">
-          <h3>Sun Essentials</h3>
-          <span>03 / TIMELESS</span>
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <input id="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
         </div>
-      </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- STORY -->
-<section class="story" id="story">
-  <div class="story-image">
-    <img
-      src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1200&q=85"
-      alt="Eyewear fashion editorial"
-      loading="lazy"
-    >
-  </div>
-
-  <div class="story-content reveal">
-    <p class="eyebrow">OUR PHILOSOPHY</p>
-    <h2>Designed to be seen. Made to be remembered.</h2>
-
-    <p>
-      At VISION EYESWEAR, we believe that the right frames do
-      more than complete a look. They express individuality,
-      confidence, and character.
-    </p>
-
-    <p>
-      Inspired by timeless design and contemporary style,
-      our vision is simple: eyewear that feels personal,
-      looks effortless, and stays relevant beyond trends.
-    </p>
-
-    <a href="signup.html" class="primary-btn">BECOME PART OF VISION</a>
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-<section class="section" id="categories">
-  <div class="container">
-    <div class="section-heading reveal">
-      <p class="eyebrow">FIND YOUR SIGNATURE</p>
-      <h2>Explore Your Style</h2>
-      <p>Find a frame that feels unmistakably yours.</p>
-    </div>
-
-    <div class="category-grid">
-
-      <article class="category-card reveal">
-        <img
-          src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1100&q=85"
-          alt="Sunglasses collection"
-          loading="lazy"
-        >
-        <div class="category-label">
-          <h3>Sun Collection</h3>
-          <p>CONFIDENCE IN EVERY LIGHT</p>
+        <div class="field">
+          <label for="confirmPassword">CONFIRM PASSWORD</label>
+          <input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" required>
         </div>
-      </article>
 
-      <article class="category-card reveal">
-        <img
-          src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1100&q=85"
-          alt="Optical eyeglasses collection"
-          loading="lazy"
-        >
-        <div class="category-label">
-          <h3>Optical Collection</h3>
-          <p>CLARITY MEETS CHARACTER</p>
-        </div>
-      </article>
+        <button class="main-btn" id="signupButton" type="submit">CREATE ACCOUNT</button>
+      </form>
 
-    </div>
-  </div>
-</section>
+      <div class="divider">OR CONTINUE WITH</div>
 
-<!-- QUOTE -->
-<section class="quote-section">
-  <h2>“Your vision is personal. Your style should be, too.”</h2>
-  <p>VISION EYESWEAR — SEE BEYOND</p>
-</section>
+      <button class="google-btn" id="googleButton" type="button">
+        Continue with Google
+      </button>
 
-<!-- NEWSLETTER / SIGNUP -->
-<section class="newsletter">
-  <p class="eyebrow">A CLEARER PERSPECTIVE</p>
-  <h2>Welcome to VISION.</h2>
-  <p>Discover our world of eyewear and be part of the experience.</p>
-  <a href="signup.html" class="primary-btn">SIGN UP NOW</a>
-</section>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
 
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h2>VISION.</h2>
-        <p>See beyond the ordinary.</p>
+      <div class="bottom">
+        Already have an account? <a href="#" id="loginLink">Sign in</a>
       </div>
 
-      <div class="footer-links">
-        <a href="#home">HOME</a>
-        <a href="#collection">COLLECTION</a>
-        <a href="#story">OUR STORY</a>
-        <a href="signup.html">SIGN UP</a>
+      <div class="back">
+        <a href="https://sites.google.com/view/joylen-faye-n-sacol/home">← BACK TO WEBSITE</a>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> VISION EYESWEAR. ALL RIGHTS RESERVED.</span>
-      <span>TIMELESS STYLE. MODERN VISION.</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("active");
-  menuToggle.setAttribute("aria-expanded", isOpen);
-  menuToggle.textContent = isOpen ? "×" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
-
-// Scroll reveal animation
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-
-// Automatic copyright year
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
+  <script type="module" src="./script.js"></script>
 </body>
 </html>
