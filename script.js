@@ -13,7 +13,7 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyCcVDwW4diCxEZRqetqmS9cSRj21_GiaHg",
   authDomain: "joylenfaye-9b318.firebaseapp.com",
@@ -24,6 +24,7 @@ const firebaseConfig = {
   measurementId: "G-Z75QBG20KH"
 };
 
+// GOOGLE SITES LANDING PAGE
 const LANDING_PAGE =
   "https://sites.google.com/view/joylen-faye-n-sacol/home";
 
@@ -31,8 +32,9 @@ const LANDING_PAGE =
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
@@ -91,7 +93,7 @@ function setLoading(loading) {
     : `<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Continue with Google`;
 }
 
-// SWITCH SIGNUP / SIGNIN
+// MODE SWITCHING
 function setMode(newMode) {
   if (busy) return;
 
@@ -137,7 +139,7 @@ switchModeBtn.addEventListener("click", () => {
   setMode(mode === "signup" ? "signin" : "signup");
 });
 
-// SHOW / HIDE PASSWORD
+// PASSWORD VISIBILITY
 document.querySelectorAll(".toggle-password").forEach(button => {
   button.addEventListener("click", () => {
     const input = document.getElementById(button.dataset.target);
@@ -148,9 +150,9 @@ document.querySelectorAll(".toggle-password").forEach(button => {
   });
 });
 
-// FRIENDLY FIREBASE ERRORS
+// FIREBASE ERRORS
 function friendlyError(error) {
-  console.error("Firebase error:", error);
+  console.error("Firebase authentication error:", error);
 
   const errors = {
     "auth/email-already-in-use":
@@ -160,10 +162,10 @@ function friendlyError(error) {
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Your password must contain at least 6 characters.",
+      "Password must contain at least 6 characters.",
 
     "auth/user-not-found":
-      "No account was found. Please sign up first.",
+      "No account found. Please sign up first.",
 
     "auth/wrong-password":
       "Incorrect email or password.",
@@ -172,38 +174,38 @@ function friendlyError(error) {
       "Your email or password is incorrect.",
 
     "auth/unauthorized-domain":
-      "Your Vercel domain is not authorized in Firebase.",
+      "Add your Vercel domain to Firebase Authorized Domains.",
 
     "auth/operation-not-allowed":
-      "Google or Email authentication is not enabled in Firebase.",
+      "Enable this authentication provider in Firebase.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the sign-in popup.",
 
     "auth/network-request-failed":
-      "Network error. Please check your internet connection.",
+      "Check your internet connection and try again.",
 
     "auth/too-many-requests":
       "Too many attempts. Please try again later.",
 
     "auth/account-exists-with-different-credential":
-      "An account already exists with this email using another sign-in method.",
-
-    "auth/invalid-api-key":
-      "Your Firebase API key is invalid. Check your Firebase configuration."
+      "An account already exists with this email using another sign-in method."
   };
 
   return errors[error.code] ||
-    `Sign-in failed: ${error.message || "Please try again."}`;
+    "Authentication failed. Please try again.";
 }
 
-// SUCCESSFUL LOGIN
+// REDIRECT AFTER SUCCESS
 function redirectAfterLogin() {
-  showMessage("Successfully signed in! Redirecting...", "success");
+  showMessage("Welcome to Vision Eyewear! Redirecting...", "success");
 
   setTimeout(() => {
     window.location.replace(LANDING_PAGE);
   }, 1000);
 }
 
-// EMAIL SIGNUP AND SIGNIN
+// EMAIL SIGN UP / SIGN IN
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -222,7 +224,7 @@ authForm.addEventListener("submit", async event => {
     }
 
     if (password !== confirmInput.value) {
-      showMessage("Your passwords do not match.");
+      showMessage("Passwords do not match.");
       return;
     }
 
@@ -264,7 +266,7 @@ authForm.addEventListener("submit", async event => {
   }
 });
 
-// GOOGLE SIGN-IN USING REDIRECT
+// GOOGLE SIGN IN
 googleBtn.addEventListener("click", async () => {
   if (busy) return;
 
@@ -274,7 +276,7 @@ googleBtn.addEventListener("click", async () => {
   try {
     await setPersistence(auth, browserLocalPersistence);
 
-    await signInWithRedirect(auth, provider);
+    await signInWithRedirect(auth, googleProvider);
 
   } catch (error) {
     showMessage(friendlyError(error));
@@ -282,8 +284,8 @@ googleBtn.addEventListener("click", async () => {
   }
 });
 
-// CHECK GOOGLE REDIRECT RESULT
-async function checkGoogleRedirect() {
+// HANDLE GOOGLE REDIRECT RESULT
+async function handleGoogleRedirect() {
   try {
     const result = await getRedirectResult(auth);
 
@@ -297,6 +299,6 @@ async function checkGoogleRedirect() {
   }
 }
 
-// INITIALIZE
+// STARTUP
 setMode("signup");
-checkGoogleRedirect();
+handleGoogleRedirect();
