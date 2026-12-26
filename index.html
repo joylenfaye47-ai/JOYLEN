@@ -2,272 +2,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="VISION EYEWEAR — Clarity. Character. Confidence.">
-  <title>VISION EYEWEAR | Your Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f6f1">
+<meta name="description" content="VISION EYEWEAR — See the world differently.">
+<title>VISION EYEWEAR | Your Account</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<style>
+:root {
+  --cream: #f8f6f1;
+  --white: #ffffff;
+  --dark: #24231f;
+  --muted: #858078;
+  --gold: #ad9567;
+  --line: #e9e5dc;
+}
 
-    body {
-      min-height: 100vh;
-      background: #f4f1eb;
-      color: #171717;
-      font-family: 'DM Sans', sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 25px;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .container {
-      width: 100%;
-      max-width: 1050px;
-      min-height: 650px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #fff;
-      overflow: hidden;
-      border-radius: 5px;
-      box-shadow: 0 25px 80px #00000016;
-      animation: appear .8s ease both;
-    }
+body {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "DM Sans", sans-serif;
+}
 
-    .visual {
-      position: relative;
-      min-height: 650px;
-      background:
-        linear-gradient(#00000025, #00000075),
-        url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=85")
-        center/cover;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 38px;
-      color: white;
-    }
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
 
-    .brand {
-      font-size: 13px;
-      letter-spacing: 5px;
-      font-weight: 700;
-    }
+.visual {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(20,19,17,.25),rgba(20,19,17,.65)),
+    url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1500&q=90")
+    center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 65px;
+  color: white;
+}
 
-    .visual h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 5vw, 60px);
-      line-height: 1.08;
-      font-weight: 500;
-      max-width: 400px;
-    }
+.visual-content {
+  max-width: 500px;
+  animation: rise 1s ease;
+}
 
-    .visual p {
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-top: 17px;
-      text-transform: uppercase;
-    }
+.brand {
+  position: absolute;
+  top: 40px;
+  left: 55px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  font-weight: 600;
+}
 
-    .form-side {
-      padding: 55px 50px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+.visual h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
 
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: #a18a65;
-      font-weight: 700;
-      margin-bottom: 13px;
-    }
+.visual p {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.8);
+}
 
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 39px;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
+.form-side {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 25px;
+}
 
-    .subtitle {
-      color: #777;
-      font-size: 13px;
-      margin-bottom: 30px;
-      line-height: 1.7;
-    }
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  animation: rise .8s ease;
+}
 
-    .field { margin-bottom: 17px; }
+.top-label {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: 700;
+}
 
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 39px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 10px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px 13px;
-      border: 1px solid #dedbd5;
-      background: #faf9f6;
-      outline: none;
-      font-family: inherit;
-      font-size: 13px;
-      transition: .25s;
-    }
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 34px;
+  line-height: 1.7;
+}
 
-    input:focus {
-      border-color: #a18a65;
-      background: white;
-      box-shadow: 0 0 0 3px #a18a6515;
-    }
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 27px;
+}
 
-    .main-btn {
-      width: 100%;
-      padding: 16px;
-      background: #171717;
-      color: white;
-      border: 1px solid #171717;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      transition: .3s;
-      margin-top: 7px;
-    }
+.tab {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 14px 5px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9b968d;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
 
-    .main-btn:hover:not(:disabled) {
-      background: #a18a65;
-      border-color: #a18a65;
-      transform: translateY(-2px);
-    }
+.tab.active {
+  color: var(--dark);
+  border-bottom-color: var(--gold);
+}
 
-    .main-btn:disabled,
-    .google-btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      transform: none;
-    }
+.field {
+  margin-bottom: 17px;
+}
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: #999;
-      font-size: 10px;
-      margin: 22px 0;
-    }
+.field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
 
-    .divider:before, .divider:after {
-      content: "";
-      height: 1px;
-      background: #e7e4df;
-      flex: 1;
-    }
+.field input {
+  width: 100%;
+  height: 49px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 0 15px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border .2s;
+  border-radius: 2px;
+}
 
-    .google-btn {
-      width: 100%;
-      padding: 14px;
-      background: white;
-      border: 1px solid #dedbd5;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      transition: .25s;
-    }
+.field input:focus {
+  border-color: var(--gold);
+}
 
-    .google-btn:hover:not(:disabled) {
-      background: #f7f5f1;
-      border-color: #a18a65;
-    }
+.password-wrap {
+  position: relative;
+}
 
-    .message {
-      display: none;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 15px;
-      padding: 11px 12px;
-      border: 1px solid transparent;
-    }
+.password-wrap input {
+  padding-right: 65px;
+}
 
-    .message.show { display: block; }
+.toggle-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  cursor: pointer;
+}
 
-    .message.error {
-      color: #a14d3e;
-      background: #fff3f0;
-      border-color: #f0d8d1;
-    }
+.primary-btn {
+  width: 100%;
+  height: 51px;
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 7px;
+  transition: .25s;
+}
 
-    .message.success {
-      color: #39734b;
-      background: #eff8f0;
-      border-color: #d2e9d6;
-    }
+.primary-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
 
-    .bottom {
-      text-align: center;
-      font-size: 12px;
-      color: #777;
-      margin-top: 24px;
-    }
+.primary-btn:disabled,
+.google-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 
-    .bottom a, .back a {
-      color: #9a8057;
-      font-weight: 700;
-      text-decoration: none;
-    }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 23px 0;
+  color: #aaa49a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 
-    .bottom a:hover, .back a:hover { text-decoration: underline; }
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
 
-    .back {
-      margin-top: 25px;
-      text-align: center;
-      font-size: 11px;
-    }
+.google-btn {
+  width: 100%;
+  height: 50px;
+  background: white;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+.google-btn:hover {
+  border-color: var(--gold);
+}
 
-    @media(max-width: 760px) {
-      body { padding: 15px; }
-      .container { grid-template-columns: 1fr; max-width: 480px; }
-      .visual { min-height: 230px; padding: 25px; }
-      .visual h1 { font-size: 38px; }
-      .form-side { padding: 38px 27px; }
-      h2 { font-size: 34px; }
-    }
-  </style>
+.google-btn img {
+  width: 17px;
+  height: 17px;
+}
+
+.message {
+  display: none;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.message.show {
+  display: block;
+}
+
+.message.error {
+  color: #9b3d35;
+  border-color: #e8c8c3;
+  background: #fff8f7;
+}
+
+.message.success {
+  color: #416d4d;
+  border-color: #c9ddcc;
+  background: #f7fff8;
+}
+
+.switch-text {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 25px;
+}
+
+.switch-text button {
+  background: none;
+  border: none;
+  color: var(--dark);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--gold);
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 25px;
+  color: #aaa49a;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 300px;
+    padding: 35px;
+  }
+
+  .brand {
+    top: 25px;
+    left: 30px;
+  }
+
+  .visual h1 {
+    font-size: 42px;
+  }
+
+  .form-side {
+    min-height: auto;
+    padding: 55px 25px;
+  }
+}
+
+@media(max-width: 420px) {
+  h2 { font-size: 34px; }
+  .visual { min-height: 260px; }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <section class="visual">
-      <div class="brand">VISION EYEWEAR</div>
-      <div>
-        <h1>See the world differently.</h1>
-        <p>Clarity. Character. Confidence.</p>
-      </div>
-    </section>
+<div class="page">
 
-    <section class="form-side">
-      <div class="eyebrow">WELCOME TO VISION</div>
+  <section class="visual">
+    <div class="brand">VISION EYEWEAR</div>
+    <div class="visual-content">
+      <h1>See the world differently.</h1>
+      <p>CLARITY. CHARACTER. CONFIDENCE.</p>
+    </div>
+  </section>
+
+  <main class="form-side">
+    <div class="auth-card">
+
+      <div class="top-label">VISION EYEWEAR</div>
+
       <h2 id="formTitle">Create Account</h2>
       <p class="subtitle" id="formSubtitle">
-        Join VISION EYEWEAR and discover a new perspective on style.
+        Discover a clearer perspective. Join the Vision community.
       </p>
 
+      <div class="tabs">
+        <button class="tab active" id="signupTab" type="button">SIGN UP</button>
+        <button class="tab" id="signinTab" type="button">SIGN IN</button>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
       <form id="authForm">
+
         <div class="field" id="nameField">
           <label for="name">FULL NAME</label>
           <input id="name" type="text" placeholder="Your full name" autocomplete="name">
@@ -275,45 +409,53 @@
 
         <div class="field">
           <label for="email">EMAIL ADDRESS</label>
-          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <input id="email" type="email" placeholder="name@example.com" required autocomplete="email">
         </div>
 
         <div class="field">
           <label for="password">PASSWORD</label>
-          <input id="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Enter your password" required minlength="6" autocomplete="current-password">
+            <button class="toggle-password" type="button" data-target="password">SHOW</button>
+          </div>
         </div>
 
         <div class="field" id="confirmField">
           <label for="confirmPassword">CONFIRM PASSWORD</label>
-          <input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password">
+          <div class="password-wrap">
+            <input id="confirmPassword" type="password" placeholder="Confirm your password" minlength="6" autocomplete="new-password">
+            <button class="toggle-password" type="button" data-target="confirmPassword">SHOW</button>
+          </div>
         </div>
 
-        <button class="main-btn" id="submitButton" type="submit">
+        <button class="primary-btn" id="submitBtn" type="submit">
           CREATE ACCOUNT
         </button>
       </form>
 
       <div class="divider">OR CONTINUE WITH</div>
 
-      <button class="google-btn" id="googleButton" type="button">
+      <button class="google-btn" id="googleBtn" type="button">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
         Continue with Google
       </button>
 
-      <p class="message" id="message" role="status" aria-live="polite"></p>
-
-      <div class="bottom" id="bottomText">
+      <p class="switch-text" id="switchText">
         Already have an account?
-        <a href="#" id="modeLink">Sign in</a>
-      </div>
+        <button type="button" id="switchMode">Sign in</button>
+      </p>
 
-      <div class="back">
-        <a href="https://sites.google.com/view/joylen-faye-n-sacol/home">
-          ← BACK TO WEBSITE
-        </a>
-      </div>
-    </section>
+      <a class="back-link" href="https://sites.google.com/view/joylen-faye-n-sacol/home">
+        ← BACK TO VISION EYEWEAR
+      </a>
+
+      <p class="footer-note">CLARITY IN EVERY DETAIL.</p>
+
+    </div>
   </main>
 
-  <script type="module" src="./script.js"></script>
+</div>
+
+<script type="module" src="./script.js"></script>
 </body>
 </html>
