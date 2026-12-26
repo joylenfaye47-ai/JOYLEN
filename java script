@@ -1,81 +1,160 @@
 
-// =====================================
-// VISION EYESWEAR — MAIN JAVASCRIPT
-// =====================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  updateProfile,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-  // MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+// VISION EYEWEAR FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyCcVDwW4diCxEZRqetqmS9cSRj21_GiaHg",
+  authDomain: "joylenfaye-9b318.firebaseapp.com",
+  projectId: "joylenfaye-9b318",
+  storageBucket: "joylenfaye-9b318.firebasestorage.app",
+  messagingSenderId: "678309551666",
+  appId: "1:678309551666:web:4b52ac1b6e16b62fd9e62b",
+  measurementId: "G-Z75QBG20KH"
+};
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("active");
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
+// PAGE ELEMENTS
+const signupForm = document.getElementById("signupForm");
+const signupButton = document.getElementById("signupButton");
+const googleButton = document.getElementById("googleButton");
+const message = document.getElementById("message");
+const loginLink = document.getElementById("loginLink");
 
-    // Close menu after clicking a navigation link
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
-    });
+// GOOGLE SITES LANDING PAGE
+const LANDING_PAGE =
+  "https://sites.google.com/view/joylen-faye-n-sacol/home";
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#39734b" : "#a14d3e";
+}
+
+// EMAIL SIGN UP
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.");
+    return;
   }
 
-  // SMOOTH SCROLLING
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      const targetId = link.getAttribute("href");
+  signupButton.disabled = true;
+  signupButton.textContent = "CREATING ACCOUNT...";
+  showMessage("");
 
-      if (!targetId || targetId === "#") return;
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-      const target = document.querySelector(targetId);
-
-      if (target) {
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-    });
-  });
-
-  // SCROLL REVEAL ANIMATION
-  const revealElements = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, observerInstance) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observerInstance.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12
+    await updateProfile(result.user, {
+      displayName: name
     });
 
-    revealElements.forEach(element => {
-      observer.observe(element);
-    });
-  } else {
-    revealElements.forEach(element => {
-      element.classList.add("visible");
-    });
+    showMessage("Account created successfully!", true);
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getFriendlyError(error.code));
+
+    signupButton.disabled = false;
+    signupButton.textContent = "CREATE ACCOUNT";
   }
-
-  // AUTOMATIC COPYRIGHT YEAR
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
 });
+
+// GOOGLE SIGN UP / SIGN IN
+googleButton.addEventListener("click", async () => {
+  googleButton.disabled = true;
+  googleButton.textContent = "CONNECTING...";
+
+  try {
+    await signInWithPopup(auth, googleProvider);
+
+    showMessage("Google sign-in successful!", true);
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getFriendlyError(error.code));
+
+    googleButton.disabled = false;
+    googleButton.textContent = "Continue with Google";
+  }
+});
+
+// EMAIL SIGN IN
+loginLink.addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Enter your email and password first.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+    showMessage("Welcome back!", true);
+
+    window.location.replace(LANDING_PAGE);
+
+  } catch (error) {
+    showMessage(getFriendlyError(error.code));
+  }
+});
+
+// ERROR MESSAGES
+function getFriendlyError(code) {
+  const errors = {
+    "auth/email-already-in-use":
+      "This email already has an account. Please sign in.",
+
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/weak-password":
+      "Password must contain at least 6 characters.",
+
+    "auth/invalid-credential":
+      "Incorrect email or password.",
+
+    "auth/popup-closed-by-user":
+      "Google sign-in was cancelled.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the Google sign-in window.",
+
+    "auth/network-request-failed":
+      "Network error. Please try again.",
+
+    "auth/operation-not-allowed":
+      "Please enable this login method in Firebase."
+  };
+
+  return errors[code] || "Something went wrong. Please try again.";
+}
