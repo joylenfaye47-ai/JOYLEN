@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="VISION EYEWEAR — A clearer perspective.">
+  <title>VISION EYEWEAR | Account</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #10100f;
+      --panel: #171715;
+      --gold: #c5a477;
+      --cream: #f2eee6;
+      --muted: #aaa69d;
+      --line: #37352f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: #25231f;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.63);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.78));
+    }
+
+    .hero-copy {
+      position: absolute;
+      z-index: 1;
+      left: 9%;
+      right: 9%;
+      bottom: 10%;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font: 400 clamp(42px, 5vw, 70px)/1.1 "Playfair Display", serif;
+      max-width: 560px;
+      margin: 20px 0;
+    }
+
+    .hero-copy p {
+      color: #dedbd4;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 390px;
+    }
+
+    .auth-side {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 28px;
+      background: radial-gradient(circle at top right, #282319 0, transparent 36%), var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      animation: enter .6s ease both;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand { text-align: center; margin-bottom: 38px; }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font: 25px "Playfair Display", serif;
+    }
+
+    .brand-name {
+      font: 25px "Playfair Display", serif;
+      letter-spacing: 5px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 4px;
+      margin-top: 8px;
+    }
+
+    .heading { margin-bottom: 25px; }
+    .heading .eyebrow { margin-bottom: 12px; font-size: 9px; }
+
+    .heading h2 {
+      font: 400 35px "Playfair Display", serif;
+      margin-bottom: 9px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: #858078;
+      padding: 13px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tab.active { color: var(--gold); }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .field { margin-bottom: 17px; }
+
+    .field label {
+      display: block;
+      margin-bottom: 9px;
+      color: #d8d2c8;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 49px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      outline: none;
+      background: var(--panel);
+      color: white;
+      font-size: 12px;
+      border-radius: 0;
+    }
+
+    .field input:focus { border-color: var(--gold); }
+    .field input::placeholder { color: #77736b; }
+
+    .input-wrap { position: relative; }
+    .input-wrap input { padding-right: 68px; }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: var(--gold);
+      font-size: 9px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 51px;
+      margin-top: 5px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #17140f;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .primary-btn:disabled, .google-btn:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      margin-bottom: 17px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .message.show { display: block; }
+    .message.error { color: #ffc0b9; background: #351e1c; }
+    .message.success { color: #bce4c5; background: #1c3023; }
+    .message.info { color: #e8d1a6; background: #30291e; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 23px 0;
+      color: #817c72;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .google-btn {
+      width: 100%;
+      height: 49px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+      font-size: 11px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .google-btn:hover { border-color: var(--gold); }
+    .google-btn svg { width: 17px; height: 17px; }
+
+    .switch-copy {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .switch-copy button {
+      border: 0;
+      background: none;
+      color: var(--gold);
+      cursor: pointer;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
+    .back-link {
+      display: block;
+      width: fit-content;
+      margin: 30px auto 0;
+      color: #8b867d;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .footer {
+      margin-top: 35px;
+      text-align: center;
+      color: #69655e;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { min-height: 290px; height: 34vh; }
+      .hero-copy { left: 7%; bottom: 9%; }
+      .hero h1 { font-size: 39px; }
+      .auth-side { min-height: auto; padding: 48px 22px; }
+    }
+
+    @media (max-width: 420px) {
+      .auth-side { padding: 40px 19px; }
+      .heading h2 { font-size: 31px; }
+      .hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="layout">
+
+    <section class="hero">
+      <img
+        src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1500&q=85"
+        alt="Eyewear collection"
+      >
+      <div class="hero-copy">
+        <div class="eyebrow">VISION EYEWEAR</div>
+        <h1>See beyond the ordinary.</h1>
+        <p>
+          Discover a new perspective through timeless design,
+          thoughtful details, and eyewear made for everyday life.
+        </p>
+      </div>
+    </section>
+
+    <section class="auth-side">
+      <div class="auth-card">
+
+        <header class="brand">
+          <div class="brand-mark">V</div>
+          <div class="brand-name">VISION</div>
+          <div class="brand-sub">E Y E W E A R</div>
+        </header>
+
+        <div class="heading">
+          <div class="eyebrow">YOUR ACCOUNT</div>
+          <h2 id="formTitle">Create Account</h2>
+          <p id="formSubtitle">Create an account to get started.</p>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab active" id="signupTab">SIGN UP</button>
+          <button type="button" class="tab" id="signinTab">SIGN IN</button>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <form id="authForm" novalidate>
+
+          <div class="field" id="nameField">
+            <label for="name">FULL NAME</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">PASSWORD</label>
+            <div class="input-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="toggle-password" data-target="password">SHOW</button>
+            </div>
+          </div>
+
+          <div class="field" id="confirmField">
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <div class="input-wrap">
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="toggle-password" data-target="confirmPassword">SHOW</button>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" id="submitBtn">
+            CREATE ACCOUNT
+          </button>
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <button type="button" class="google-btn" id="googleBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M47 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.5z"/>
+            <path fill="#FBBC05" d="M10.5 28.6a14.4 14.4 0 0 1-.8-4.6c0-1.6.3-3.1.8-4.6l-8-6.2A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/>
+            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="switch-copy">
+          <span id="switchText">Already have an account?</span>
+          <button type="button" id="switchMode">Sign In</button>
+        </div>
+
+        <a class="back-link" href="https://sites.google.com/view/joylen-faye-n-sacol/home">
+          ← BACK TO HOME
+        </a>
+
+        <footer class="footer">VISION EYEWEAR · SEE BEYOND</footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
