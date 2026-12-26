@@ -4,13 +4,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth,
   createUserWithEmailAndPassword,
-  signInWithPopup,
+  signInWithEmailAndPassword,
   GoogleAuthProvider,
+  signInWithPopup,
   updateProfile,
-  signInWithEmailAndPassword
+  setPersistence,
+  browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// VISION EYEWEAR FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyCcVDwW4diCxEZRqetqmS9cSRj21_GiaHg",
   authDomain: "joylenfaye-9b318.firebaseapp.com",
@@ -21,140 +22,244 @@ const firebaseConfig = {
   measurementId: "G-Z75QBG20KH"
 };
 
-// INITIALIZE FIREBASE
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-
-// PAGE ELEMENTS
-const signupForm = document.getElementById("signupForm");
-const signupButton = document.getElementById("signupButton");
-const googleButton = document.getElementById("googleButton");
-const message = document.getElementById("message");
-const loginLink = document.getElementById("loginLink");
-
-// GOOGLE SITES LANDING PAGE
 const LANDING_PAGE =
   "https://sites.google.com/view/joylen-faye-n-sacol/home";
 
-function showMessage(text, success = false) {
-  message.textContent = text;
-  message.style.color = success ? "#39734b" : "#a14d3e";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+const authForm = document.getElementById("authForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirmPassword");
+
+const nameField = document.getElementById("nameField");
+const confirmField = document.getElementById("confirmField");
+
+const signupTab = document.getElementById("signupTab");
+const signinTab = document.getElementById("signinTab");
+
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+const submitBtn = document.getElementById("submitBtn");
+const googleBtn = document.getElementById("googleBtn");
+
+const switchText = document.getElementById("switchText");
+const switchModeBtn = document.getElementById("switchMode");
+const messageBox = document.getElementById("message");
+
+let mode = "signup";
+let busy = false;
+
+function showMessage(message, type = "error") {
+  messageBox.textContent = message;
+  messageBox.className = `message show ${type}`;
 }
 
-// EMAIL SIGN UP
-signupForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+function clearMessage() {
+  messageBox.textContent = "";
+  messageBox.className = "message";
+}
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
+function setLoading(loading) {
+  busy = loading;
+  submitBtn.disabled = loading;
+  googleBtn.disabled = loading;
 
-  if (password !== confirmPassword) {
-    showMessage("Passwords do not match.");
-    return;
-  }
+  submitBtn.textContent = loading
+    ? "PLEASE WAIT..."
+    : mode === "signup"
+      ? "CREATE ACCOUNT"
+      : "SIGN IN";
+}
 
-  signupButton.disabled = true;
-  signupButton.textContent = "CREATING ACCOUNT...";
-  showMessage("");
+function setMode(newMode) {
+  if (busy) return;
 
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+  mode = newMode;
+  clearMessage();
 
-    await updateProfile(result.user, {
-      displayName: name
-    });
+  const isSignup = mode === "signup";
 
-    showMessage("Account created successfully!", true);
+  nameField.hidden = !isSignup;
+  confirmField.hidden = !isSignup;
 
-    window.location.replace(LANDING_PAGE);
+  nameInput.required = isSignup;
+  confirmInput.required = isSignup;
 
-  } catch (error) {
-    showMessage(getFriendlyError(error.code));
+  signupTab.classList.toggle("active", isSignup);
+  signinTab.classList.toggle("active", !isSignup);
 
-    signupButton.disabled = false;
-    signupButton.textContent = "CREATE ACCOUNT";
-  }
+  formTitle.textContent = isSignup ? "Create Account" : "Welcome Back";
+
+  formSubtitle.textContent = isSignup
+    ? "Discover a clearer perspective. Join the Vision community."
+    : "Sign in to continue your Vision experience.";
+
+  submitBtn.textContent = isSignup ? "CREATE ACCOUNT" : "SIGN IN";
+
+  switchText.firstChild.textContent = isSignup
+    ? "Already have an account? "
+    : "New to Vision Eyewear? ";
+
+  switchModeBtn.textContent = isSignup ? "Sign in" : "Create account";
+}
+
+signupTab.addEventListener("click", () => setMode("signup"));
+signinTab.addEventListener("click", () => setMode("signin"));
+
+switchModeBtn.addEventListener("click", () => {
+  setMode(mode === "signup" ? "signin" : "signup");
 });
 
-// GOOGLE SIGN UP / SIGN IN
-googleButton.addEventListener("click", async () => {
-  googleButton.disabled = true;
-  googleButton.textContent = "CONNECTING...";
+document.querySelectorAll(".toggle-password").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+    const showing = input.type === "text";
 
-  try {
-    await signInWithPopup(auth, googleProvider);
-
-    showMessage("Google sign-in successful!", true);
-
-    window.location.replace(LANDING_PAGE);
-
-  } catch (error) {
-    showMessage(getFriendlyError(error.code));
-
-    googleButton.disabled = false;
-    googleButton.textContent = "Continue with Google";
-  }
+    input.type = showing ? "password" : "text";
+    button.textContent = showing ? "SHOW" : "HIDE";
+  });
 });
 
-// EMAIL SIGN IN
-loginLink.addEventListener("click", async (event) => {
-  event.preventDefault();
+function friendlyError(error) {
+  const code = error.code || "";
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showMessage("Enter your email and password first.");
-    return;
-  }
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-
-    showMessage("Welcome back!", true);
-
-    window.location.replace(LANDING_PAGE);
-
-  } catch (error) {
-    showMessage(getFriendlyError(error.code));
-  }
-});
-
-// ERROR MESSAGES
-function getFriendlyError(code) {
   const errors = {
     "auth/email-already-in-use":
-      "This email already has an account. Please sign in.",
+      "This email already has an account. Please sign in instead.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Password must contain at least 6 characters.",
+      "Your password must contain at least 6 characters.",
+
+    "auth/user-not-found":
+      "No account was found with this email. Please sign up first.",
+
+    "auth/wrong-password":
+      "Incorrect email or password. Please try again.",
 
     "auth/invalid-credential":
-      "Incorrect email or password.",
+      "Your email or password is incorrect. Please try again.",
 
     "auth/popup-closed-by-user":
-      "Google sign-in was cancelled.",
+      "Google sign-in was closed before completion.",
 
     "auth/popup-blocked":
-      "Your browser blocked the Google sign-in window.",
+      "Your browser blocked the Google sign-in popup. Allow popups and try again.",
+
+    "auth/unauthorized-domain":
+      "This website domain is not authorized in Firebase Authentication.",
 
     "auth/network-request-failed":
-      "Network error. Please try again.",
+      "Network error. Check your internet connection and try again.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please wait a little before trying again.",
 
     "auth/operation-not-allowed":
-      "Please enable this login method in Firebase."
+      "This sign-in method is not enabled in Firebase."
   };
 
   return errors[code] || "Something went wrong. Please try again.";
 }
+
+async function redirectAfterLogin() {
+  showMessage("Authentication successful. Redirecting...", "success");
+
+  setTimeout(() => {
+    window.location.replace(LANDING_PAGE);
+  }, 700);
+}
+
+authForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (busy) return;
+
+  clearMessage();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  const fullName = nameInput.value.trim();
+
+  if (!email || !password) {
+    showMessage("Please complete the required fields.");
+    return;
+  }
+
+  if (mode === "signup") {
+    if (!fullName) {
+      showMessage("Please enter your full name.");
+      return;
+    }
+
+    if (password !== confirmInput.value) {
+      showMessage("Your passwords do not match.");
+      return;
+    }
+
+    if (password.length < 6) {
+      showMessage("Your password must contain at least 6 characters.");
+      return;
+    }
+  }
+
+  setLoading(true);
+
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+
+    if (mode === "signup") {
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      await updateProfile(result.user, {
+        displayName: fullName
+      });
+
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+
+    await redirectAfterLogin();
+
+  } catch (error) {
+    console.error("Email authentication error:", error);
+    showMessage(friendlyError(error));
+    setLoading(false);
+  }
+});
+
+googleBtn.addEventListener("click", async () => {
+  if (busy) return;
+
+  clearMessage();
+  setLoading(true);
+
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+
+    await signInWithPopup(auth, provider);
+
+    await redirectAfterLogin();
+
+  } catch (error) {
+    console.error("Google authentication error:", error);
+    showMessage(friendlyError(error));
+    setLoading(false);
+  }
+});
+
+setMode("signup");
