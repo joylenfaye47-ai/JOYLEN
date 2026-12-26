@@ -4,29 +4,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f5ef">
-  <meta name="description" content="VISION EYEWEAR — Discover timeless eyewear and refined vision.">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="VISION EYEWEAR — Discover a clearer perspective. Create an account or sign in.">
 
   <title>VISION EYEWEAR | Your Account</title>
 
-  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --cream: #f8f5ef;
+      --black: #111111;
+      --dark: #191919;
+      --cream: #f7f4ed;
       --white: #ffffff;
-      --gold: #9d8250;
-      --gold-dark: #79633b;
-      --text: #27251f;
-      --muted: #89857e;
-      --border: #e6e0d6;
-      --success-bg: #eef7ed;
-      --success-text: #376b3b;
-      --error-bg: #fff0ed;
-      --error-text: #a43d2e;
+      --gold: #b89a68;
+      --muted: #aaa69e;
+      --border: rgba(255,255,255,.13);
     }
 
     * {
@@ -37,43 +33,119 @@
 
     body {
       min-height: 100vh;
-      background: var(--cream);
-      color: var(--text);
+      background: var(--black);
+      color: var(--white);
       font-family: "DM Sans", sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
     }
 
     button, input {
       font: inherit;
     }
 
-    button:focus-visible,
-    input:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
+    button {
+      cursor: pointer;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      min-height: 680px;
+    .page {
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--white);
-      border-radius: 8px;
+      grid-template-columns: 1.05fr .95fr;
+    }
+
+    /* LEFT VISUAL */
+
+    .visual {
+      position: relative;
+      min-height: 100vh;
       overflow: hidden;
-      box-shadow: 0 20px 70px rgba(48, 39, 24, .10);
-      animation: appear .7s ease;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0,0,0,.08),
+          rgba(0,0,0,.28) 48%,
+          rgba(0,0,0,.82)
+        ),
+        url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1800&q=85")
+        center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+    }
+
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,.2),
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    .visual-top,
+    .visual-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      letter-spacing: 5px;
+      color: var(--cream);
+    }
+
+    .visual-bottom {
+      max-width: 520px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .visual h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 5vw, 76px);
+      line-height: 1.08;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .visual-description {
+      max-width: 390px;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* RIGHT AUTH PANEL */
+
+    .auth-panel {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 45px 30px;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      animation: appear .7s ease both;
     }
 
     @keyframes appear {
       from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(18px);
       }
       to {
         opacity: 1;
@@ -81,90 +153,36 @@
       }
     }
 
-    /* LEFT VISUAL */
-
-    .visual {
-      position: relative;
-      min-height: 680px;
-      background:
-        linear-gradient(
-          rgba(24, 22, 18, .12),
-          rgba(24, 22, 18, .48)
-        ),
-        url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1800&q=90")
-        center / cover no-repeat;
-
-      display: flex;
-      align-items: flex-end;
-      padding: 55px;
-      color: white;
-    }
-
-    .visual-content {
-      max-width: 390px;
-    }
-
-    .eyebrow {
-      font-size: 10px;
+    .mobile-brand {
+      display: none;
+      font-family: "Playfair Display", serif;
       letter-spacing: 4px;
-      margin-bottom: 18px;
-      color: #e4d3a9;
+      font-size: 23px;
+      margin-bottom: 42px;
+      color: var(--cream);
     }
 
-    .visual h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(42px, 5vw, 65px);
-      font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 18px;
-    }
-
-    .visual p {
-      font-size: 13px;
-      line-height: 1.9;
-      color: rgba(255,255,255,.83);
-    }
-
-    /* RIGHT FORM */
-
-    .form-side {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 45px;
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 370px;
-    }
-
-    /* BRAND */
-
-    .brand {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .brand-mark {
-      font-family: "Playfair Display", serif;
-      font-size: 36px;
-      letter-spacing: 5px;
+    .section-label {
       color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .brand-name {
       font-size: 10px;
-      letter-spacing: 5px;
       font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
     }
 
-    .brand-caption {
-      font-size: 9px;
-      letter-spacing: 3px;
-      color: #a28c68;
-      margin-top: 9px;
+    .auth-heading {
+      font-family: "Playfair Display", serif;
+      font-size: 39px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .auth-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 32px;
     }
 
     /* TABS */
@@ -172,85 +190,72 @@
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid #e9e4da;
-      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 27px;
     }
 
     .tab {
+      background: transparent;
+      color: #85817b;
       border: none;
-      background: none;
-      padding: 14px 5px;
-      cursor: pointer;
-      color: #999;
-      font-size: 11px;
+      padding: 15px 8px;
+      font-size: 10px;
       letter-spacing: 2px;
-      font-weight: 600;
-      border-bottom: 2px solid transparent;
-      transition: .25s;
-    }
-
-    .tab:hover {
-      color: var(--gold);
+      font-weight: 700;
+      position: relative;
+      transition: .25s ease;
     }
 
     .tab.active {
-      color: var(--gold);
-      border-color: var(--gold);
+      color: var(--cream);
     }
 
-    /* HEADINGS */
-
-    .heading {
-      font-family: "Playfair Display", serif;
-      font-size: 34px;
-      font-weight: 400;
-      margin-bottom: 8px;
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
     }
 
-    .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    /* INPUT FIELDS */
+    /* FORM */
 
     .field {
-      margin-bottom: 18px;
+      margin-bottom: 19px;
     }
 
     .field label {
       display: block;
+      color: #d6d1c8;
       font-size: 10px;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-      margin-bottom: 9px;
-      color: #625d54;
+      letter-spacing: 1.4px;
+      font-weight: 600;
+      margin-bottom: 10px;
     }
 
     .field input {
       width: 100%;
-      height: 48px;
-      padding: 0 14px;
+      height: 51px;
+      padding: 0 15px;
+      background: rgba(255,255,255,.045);
       border: 1px solid var(--border);
-      background: #fdfcf9;
+      border-radius: 2px;
       outline: none;
-      font-size: 13px;
-      color: #292720;
-      transition: .2s;
-    }
-
-    .field input::placeholder {
-      color: #b5afa5;
+      color: white;
+      font-size: 12px;
+      transition: .25s ease;
     }
 
     .field input:focus {
-      border-color: #a58a56;
-      box-shadow: 0 0 0 3px rgba(165,138,86,.08);
+      border-color: var(--gold);
+      background: rgba(255,255,255,.07);
     }
 
-    /* PASSWORD */
+    .field input::placeholder {
+      color: #77736d;
+    }
 
     .password-wrap {
       position: relative;
@@ -262,161 +267,152 @@
 
     .toggle-password {
       position: absolute;
-      right: 12px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: none;
+      background: transparent;
       color: var(--gold);
-      font-size: 10px;
+      font-size: 9px;
+      letter-spacing: 1px;
       font-weight: 700;
-      cursor: pointer;
-      padding: 8px 4px;
     }
 
-    /* AUTH MESSAGES */
+    /* BUTTONS */
 
-    .message {
-      display: none;
-      padding: 12px 14px;
-      margin: 0 0 18px;
-      font-size: 12px;
-      line-height: 1.6;
-      border-radius: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .message.show {
-      display: block;
-      animation: messageIn .25s ease;
-    }
-
-    @keyframes messageIn {
-      from {
-        opacity: 0;
-        transform: translateY(-5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .message.error {
-      background: var(--error-bg);
-      color: var(--error-text);
-    }
-
-    .message.success {
-      background: var(--success-bg);
-      color: var(--success-text);
-    }
-
-    /* SUBMIT BUTTON */
-
-    .submit-btn {
+    .primary-btn {
       width: 100%;
-      min-height: 50px;
-      background: var(--gold);
-      color: white;
+      height: 53px;
       border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #17130d;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 2.5px;
-      cursor: pointer;
-      transition: .3s;
-      margin-top: 5px;
+      letter-spacing: 2px;
+      margin-top: 7px;
+      transition: .3s ease;
     }
 
-    .submit-btn:hover:not(:disabled) {
-      background: var(--gold-dark);
-      border-color: var(--gold-dark);
-      transform: translateY(-1px);
+    .primary-btn:hover:not(:disabled) {
+      background: transparent;
+      color: var(--gold);
     }
 
-    button:disabled {
-      opacity: .65;
+    .primary-btn:disabled,
+    .google-btn:disabled,
+    .tab:disabled {
+      opacity: .55;
       cursor: not-allowed;
     }
 
-    /* GOOGLE SIGN IN */
-
-    .separator {
+    .divider {
       display: flex;
       align-items: center;
-      gap: 14px;
-      color: #aaa39a;
-      font-size: 10px;
-      letter-spacing: 1px;
+      gap: 15px;
+      color: #77736d;
+      font-size: 9px;
+      letter-spacing: 2px;
       margin: 25px 0;
     }
 
-    .separator::before,
-    .separator::after {
+    .divider::before,
+    .divider::after {
       content: "";
-      height: 1px;
-      background: #e9e4da;
       flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     .google-btn {
       width: 100%;
-      min-height: 49px;
-      background: white;
-      border: 1px solid #e5dfd5;
+      height: 51px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cream);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      color: #39362f;
-      cursor: pointer;
-      transition: .25s;
+      transition: .25s ease;
     }
 
     .google-btn:hover:not(:disabled) {
       border-color: var(--gold);
-      background: #fdfcf9;
+      background: rgba(255,255,255,.035);
     }
 
-    .google-btn img {
+    .google-icon {
       width: 17px;
       height: 17px;
     }
 
-    /* SWITCH MODE */
+    /* MESSAGES */
 
-    .switch-text {
-      text-align: center;
+    .message {
+      display: none;
+      padding: 13px 15px;
+      margin-bottom: 20px;
       font-size: 11px;
-      color: #8c877e;
-      margin-top: 27px;
+      line-height: 1.6;
+      border: 1px solid transparent;
     }
 
-    .switch-text button {
+    .message.show {
+      display: block;
+    }
+
+    .message.error {
+      color: #ffb5ad;
+      background: rgba(180,50,40,.10);
+      border-color: rgba(255,100,90,.2);
+    }
+
+    .message.success {
+      color: #c9dfb8;
+      background: rgba(100,150,70,.10);
+      border-color: rgba(150,200,120,.2);
+    }
+
+    /* SWITCH */
+
+    .switch-account {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .switch-account button {
       border: none;
       background: none;
       color: var(--gold);
       font-weight: 700;
-      cursor: pointer;
       margin-left: 4px;
     }
 
-    .switch-text button:hover {
+    .switch-account button:hover {
       text-decoration: underline;
     }
 
-    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: #77736d;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
 
     .back-link {
       display: block;
       text-align: center;
-      color: #8c877e;
+      margin-top: 19px;
       text-decoration: none;
+      color: #aaa69e;
       font-size: 10px;
-      letter-spacing: 1px;
-      margin-top: 30px;
       transition: .2s;
     }
 
@@ -424,76 +420,45 @@
       color: var(--gold);
     }
 
-    .footer {
-      text-align: center;
-      font-size: 9px;
-      color: #b0a99e;
-      letter-spacing: 2px;
-      margin-top: 35px;
-    }
-
     /* RESPONSIVE */
 
-    @media (max-width: 760px) {
-      body {
-        padding: 15px;
-        align-items: flex-start;
-      }
-
-      .container {
+    @media (max-width: 850px) {
+      .page {
         grid-template-columns: 1fr;
-        max-width: 480px;
-        min-height: auto;
-        margin: auto;
       }
 
       .visual {
-        min-height: 230px;
-        padding: 28px;
+        display: none;
       }
 
-      .visual h1 {
-        font-size: 38px;
+      .auth-panel {
+        min-height: 100vh;
+        padding: 40px 24px;
       }
 
-      .visual p {
-        font-size: 11px;
+      .auth-container {
+        max-width: 430px;
       }
 
-      .form-side {
-        padding: 40px 25px;
-      }
-
-      .brand {
-        margin-bottom: 30px;
+      .mobile-brand {
+        display: block;
       }
     }
 
-    @media (max-width: 380px) {
-      body {
-        padding: 10px;
+    @media (max-width: 420px) {
+      .auth-heading {
+        font-size: 34px;
       }
 
-      .form-side {
-        padding: 35px 20px;
-      }
-
-      .heading {
-        font-size: 30px;
-      }
-
-      .brand-name {
-        letter-spacing: 4px;
+      .auth-panel {
+        padding: 30px 22px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -501,96 +466,98 @@
 
 <body>
 
-  <main class="container">
+  <main class="page">
 
-    <!-- LEFT IMAGE -->
+    <!-- LEFT BRAND VISUAL -->
+
     <section class="visual">
-      <div class="visual-content">
-        <div class="eyebrow">THE ART OF SEEING</div>
+      <div class="visual-top">
+        <div class="brand-mark">VISION.</div>
+      </div>
 
-        <h1>See the world differently.</h1>
+      <div class="visual-bottom">
+        <div class="eyebrow">A CLEARER PERSPECTIVE</div>
 
-        <p>
-          Discover timeless eyewear, thoughtful details,
-          and a refined expression of personal style.
+        <h1>See the world<br>in a new light.</h1>
+
+        <p class="visual-description">
+          Discover eyewear that brings together thoughtful design,
+          timeless style, and everyday clarity.
         </p>
       </div>
     </section>
 
     <!-- RIGHT AUTHENTICATION -->
-    <section class="form-side">
-      <div class="auth-box">
 
-        <!-- BRAND -->
-        <header class="brand">
-          <div class="brand-mark">V</div>
-          <div class="brand-name">VISION EYEWEAR</div>
-          <div class="brand-caption">
-            TIMELESS VISION. REFINED STYLE.
-          </div>
-        </header>
+    <section class="auth-panel">
 
-        <!-- SIGN UP / SIGN IN -->
+      <div class="auth-container">
+
+        <div class="mobile-brand">VISION.</div>
+
+        <div class="section-label">VISION EYEWEAR</div>
+
+        <h2 class="auth-heading" id="formTitle">
+          Create your account
+        </h2>
+
+        <p class="auth-subtitle" id="formSubtitle">
+          Join VISION EYEWEAR and discover a new perspective.
+        </p>
+
+        <!-- TABS -->
+
         <div class="tabs">
           <button
+            type="button"
             class="tab active"
             id="signupTab"
-            type="button"
-            aria-pressed="true"
-          >
+            aria-pressed="true">
             SIGN UP
           </button>
 
           <button
+            type="button"
             class="tab"
             id="signinTab"
-            type="button"
-            aria-pressed="false"
-          >
+            aria-pressed="false">
             SIGN IN
           </button>
         </div>
 
-        <h2 class="heading" id="formTitle">
-          Create your account
-        </h2>
-
-        <p class="subtitle" id="formSubtitle">
-          Join VISION EYEWEAR and discover a new perspective.
-        </p>
-
         <!-- MESSAGE -->
+
         <div
           class="message"
           id="message"
           role="status"
-          aria-live="polite"
-        ></div>
+          aria-live="polite">
+        </div>
 
-        <!-- FORM -->
-        <form id="authForm" novalidate>
+        <!-- AUTH FORM -->
+
+        <form id="authForm">
 
           <div class="field" id="nameField">
             <label for="name">FULL NAME</label>
+
             <input
               type="text"
               id="name"
-              name="name"
               placeholder="Enter your full name"
               autocomplete="name"
-            >
+              required>
           </div>
 
           <div class="field">
             <label for="email">EMAIL ADDRESS</label>
+
             <input
               type="email"
               id="email"
-              name="email"
-              placeholder="Enter your email"
+              placeholder="Enter your email address"
               autocomplete="email"
-              required
-            >
+              required>
           </div>
 
           <div class="field">
@@ -600,18 +567,16 @@
               <input
                 type="password"
                 id="password"
-                name="password"
                 placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              >
+                autocomplete="new-password"
+                minlength="6"
+                required>
 
               <button
-                class="toggle-password"
                 type="button"
+                class="toggle-password"
                 data-target="password"
-                aria-label="Show password"
-              >
+                aria-label="Show password">
                 SHOW
               </button>
             </div>
@@ -624,77 +589,76 @@
               <input
                 type="password"
                 id="confirmPassword"
-                name="confirmPassword"
                 placeholder="Confirm your password"
                 autocomplete="new-password"
-              >
+                minlength="6"
+                required>
 
               <button
-                class="toggle-password"
                 type="button"
+                class="toggle-password"
                 data-target="confirmPassword"
-                aria-label="Show confirm password"
-              >
+                aria-label="Show password">
                 SHOW
               </button>
             </div>
           </div>
 
           <button
-            class="submit-btn"
-            id="submitBtn"
             type="submit"
-          >
+            class="primary-btn"
+            id="submitBtn">
             CREATE ACCOUNT
           </button>
 
         </form>
 
         <!-- GOOGLE SIGN IN -->
-        <div class="separator">OR CONTINUE WITH</div>
+
+        <div class="divider">OR CONTINUE WITH</div>
 
         <button
-          class="google-btn"
-          id="googleBtn"
           type="button"
-        >
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt=""
-          >
-          <span>Continue with Google</span>
+          class="google-btn"
+          id="googleBtn">
+
+          <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.73 6C44.45 37.99 46.98 31.88 46.98 24.55z"/>
+            <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.93 23.93 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+
+          CONTINUE WITH GOOGLE
         </button>
 
-        <!-- SWITCH MODE -->
-        <p class="switch-text" id="switchText">Already have an account?
-          <button id="switchMode" type="button">Sign in</button>
-        </p>
+        <!-- ACCOUNT SWITCH -->
 
-        <!-- BACK TO GOOGLE SITES -->
-        <a
-          class="back-link"
-          href="https://sites.google.com/view/joylen-faye-n-sacol/home"
-        >
-          ← BACK TO HOME
-        </a>
+        <div class="switch-account" id="switchText">
+          Already have an account?
+          <button type="button" id="switchMode">
+            Sign in
+          </button>
+        </div>
 
         <div class="footer">
-          VISION EYEWEAR · SEE BEYOND
+          VISION EYEWEAR · SEE BEYOND ORDINARY
         </div>
+
+        <a
+          class="back-link"
+          href="https://sites.google.com/view/joylen-faye-n-sacol/home">
+          ← BACK TO HOMEPAGE
+        </a>
 
       </div>
     </section>
 
   </main>
 
-  <noscript>
-    <p style="text-align:center;padding:20px;color:#a43d2e">
-      Please enable JavaScript to use VISION EYEWEAR authentication.
-    </p>
-  </noscript>
+  <!-- FIREBASE AUTHENTICATION SCRIPT -->
 
-  <!-- FIREBASE JAVASCRIPT -->
-  <script type="module" src="./script.js?v=4"></script>
+  <script type="module" src="./script.js"></script>
 
 </body>
 </html>
