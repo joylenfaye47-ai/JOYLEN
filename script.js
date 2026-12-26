@@ -1,11 +1,15 @@
 
+// ==========================================
+// VISION EYEWEAR — FIREBASE AUTHENTICATION
+// ==========================================
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
+  GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  GoogleAuthProvider,
   signInWithRedirect,
   getRedirectResult,
   updateProfile,
@@ -13,7 +17,10 @@ import {
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// FIREBASE CONFIG
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
+
 const firebaseConfig = {
   apiKey: "AIzaSyCcVDwW4diCxEZRqetqmS9cSRj21_GiaHg",
   authDomain: "joylenfaye-9b318.firebaseapp.com",
@@ -24,11 +31,17 @@ const firebaseConfig = {
   measurementId: "G-Z75QBG20KH"
 };
 
-// GOOGLE SITES LANDING PAGE
+// ==========================================
+// WEBSITE SETTINGS
+// ==========================================
+
 const LANDING_PAGE =
   "https://sites.google.com/view/joylen-faye-n-sacol/home";
 
+// ==========================================
 // INITIALIZE FIREBASE
+// ==========================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
@@ -38,198 +51,272 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// ELEMENTS
-const authForm = document.getElementById("authForm");
-const nameInput = document.getElementById("name");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const confirmInput = document.getElementById("confirmPassword");
+// ==========================================
+// GET HTML ELEMENTS
+// ==========================================
 
-const nameField = document.getElementById("nameField");
-const confirmField = document.getElementById("confirmField");
+const elements = {
+  form: document.getElementById("authForm"),
 
-const signupTab = document.getElementById("signupTab");
-const signinTab = document.getElementById("signinTab");
+  name: document.getElementById("name"),
+  email: document.getElementById("email"),
+  password: document.getElementById("password"),
+  confirmPassword: document.getElementById("confirmPassword"),
 
-const formTitle = document.getElementById("formTitle");
-const formSubtitle = document.getElementById("formSubtitle");
+  nameField: document.getElementById("nameField"),
+  confirmField: document.getElementById("confirmField"),
 
-const submitBtn = document.getElementById("submitBtn");
-const googleBtn = document.getElementById("googleBtn");
+  signupTab: document.getElementById("signupTab"),
+  signinTab: document.getElementById("signinTab"),
 
-const switchText = document.getElementById("switchText");
-const switchModeBtn = document.getElementById("switchMode");
-const messageBox = document.getElementById("message");
+  title: document.getElementById("formTitle"),
+  subtitle: document.getElementById("formSubtitle"),
 
-let mode = "signup";
-let busy = false;
+  submit: document.getElementById("submitBtn"),
+  google: document.getElementById("googleBtn"),
 
-// MESSAGE
+  switchText: document.getElementById("switchText"),
+  switchMode: document.getElementById("switchMode"),
+
+  message: document.getElementById("message")
+};
+
+// Check that the expected HTML elements exist.
+const missingElements = Object.entries(elements)
+  .filter(([, element]) => !element)
+  .map(([name]) => name);
+
+if (missingElements.length) {
+  console.error(
+    "VISION EYEWEAR: Missing HTML elements:",
+    missingElements
+  );
+  throw new Error("Authentication page HTML is incomplete.");
+}
+
+// ==========================================
+// APPLICATION STATE
+// ==========================================
+
+let currentMode = "signup";
+let isLoading = false;
+
+// ==========================================
+// MESSAGE HANDLING
+// ==========================================
+
 function showMessage(message, type = "error") {
-  messageBox.textContent = message;
-  messageBox.className = `message show ${type}`;
+  elements.message.textContent = message;
+  elements.message.className = `message show ${type}`;
 }
 
 function clearMessage() {
-  messageBox.textContent = "";
-  messageBox.className = "message";
+  elements.message.textContent = "";
+  elements.message.className = "message";
 }
 
-// LOADING
+// ==========================================
+// LOADING STATE
+// ==========================================
+
 function setLoading(loading) {
-  busy = loading;
+  isLoading = loading;
 
-  submitBtn.disabled = loading;
-  googleBtn.disabled = loading;
+  elements.submit.disabled = loading;
+  elements.google.disabled = loading;
 
-  submitBtn.textContent = loading
+  elements.submit.textContent = loading
     ? "PLEASE WAIT..."
-    : mode === "signup"
+    : currentMode === "signup"
       ? "CREATE ACCOUNT"
       : "SIGN IN";
 
-  googleBtn.innerHTML = loading
+  elements.google.innerHTML = loading
     ? "CONNECTING TO GOOGLE..."
     : `<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Continue with Google`;
 }
 
-// MODE SWITCHING
-function setMode(newMode) {
-  if (busy) return;
+// ==========================================
+// SIGNUP / SIGNIN MODE
+// ==========================================
 
-  mode = newMode;
-  clearMessage();
+function setMode(mode) {
+  if (isLoading) return;
+
+  currentMode = mode;
 
   const isSignup = mode === "signup";
 
-  nameField.hidden = !isSignup;
-  confirmField.hidden = !isSignup;
+  clearMessage();
 
-  nameInput.required = isSignup;
-  confirmInput.required = isSignup;
+  elements.nameField.hidden = !isSignup;
+  elements.confirmField.hidden = !isSignup;
 
-  signupTab.classList.toggle("active", isSignup);
-  signinTab.classList.toggle("active", !isSignup);
+  elements.name.required = isSignup;
+  elements.confirmPassword.required = isSignup;
 
-  formTitle.textContent = isSignup
+  elements.signupTab.classList.toggle("active", isSignup);
+  elements.signinTab.classList.toggle("active", !isSignup);
+
+  elements.title.textContent = isSignup
     ? "Create Account"
     : "Welcome Back";
 
-  formSubtitle.textContent = isSignup
+  elements.subtitle.textContent = isSignup
     ? "Discover a clearer perspective. Join the Vision community."
     : "Sign in to continue your Vision experience.";
 
-  submitBtn.textContent = isSignup
+  elements.submit.textContent = isSignup
     ? "CREATE ACCOUNT"
     : "SIGN IN";
 
-  switchText.firstChild.textContent = isSignup
+  elements.switchText.firstChild.textContent = isSignup
     ? "Already have an account? "
     : "New to Vision Eyewear? ";
 
-  switchModeBtn.textContent = isSignup
+  elements.switchMode.textContent = isSignup
     ? "Sign in"
     : "Create account";
 }
 
-signupTab.addEventListener("click", () => setMode("signup"));
-signinTab.addEventListener("click", () => setMode("signin"));
+// ==========================================
+// MODE BUTTONS
+// ==========================================
 
-switchModeBtn.addEventListener("click", () => {
-  setMode(mode === "signup" ? "signin" : "signup");
+elements.signupTab.addEventListener("click", () => {
+  setMode("signup");
 });
 
+elements.signinTab.addEventListener("click", () => {
+  setMode("signin");
+});
+
+elements.switchMode.addEventListener("click", () => {
+  setMode(
+    currentMode === "signup" ? "signin" : "signup"
+  );
+});
+
+// ==========================================
 // PASSWORD VISIBILITY
+// ==========================================
+
 document.querySelectorAll(".toggle-password").forEach(button => {
   button.addEventListener("click", () => {
     const input = document.getElementById(button.dataset.target);
-    const showing = input.type === "text";
 
-    input.type = showing ? "password" : "text";
-    button.textContent = showing ? "SHOW" : "HIDE";
+    if (!input) return;
+
+    const isVisible = input.type === "text";
+
+    input.type = isVisible ? "password" : "text";
+    button.textContent = isVisible ? "SHOW" : "HIDE";
   });
 });
 
-// FIREBASE ERRORS
-function friendlyError(error) {
-  console.error("Firebase authentication error:", error);
+// ==========================================
+// FIREBASE ERROR MESSAGES
+// ==========================================
 
-  const errors = {
+function getFriendlyError(error) {
+  console.error("Authentication error:", error);
+
+  const messages = {
     "auth/email-already-in-use":
-      "This email already has an account. Please sign in.",
+      "This email is already registered. Please sign in instead.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
 
     "auth/weak-password":
-      "Password must contain at least 6 characters.",
+      "Your password must contain at least 6 characters.",
 
     "auth/user-not-found":
-      "No account found. Please sign up first.",
+      "No account was found. Please create an account first.",
 
     "auth/wrong-password":
-      "Incorrect email or password.",
+      "Incorrect email or password. Please try again.",
 
     "auth/invalid-credential":
       "Your email or password is incorrect.",
 
     "auth/unauthorized-domain":
-      "Add your Vercel domain to Firebase Authorized Domains.",
+      "Your Vercel domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "Enable this authentication provider in Firebase.",
-
-    "auth/popup-blocked":
-      "Your browser blocked the sign-in popup.",
+      "This authentication method is not enabled in Firebase.",
 
     "auth/network-request-failed":
-      "Check your internet connection and try again.",
+      "Network error. Please check your connection.",
 
     "auth/too-many-requests":
       "Too many attempts. Please try again later.",
 
     "auth/account-exists-with-different-credential":
-      "An account already exists with this email using another sign-in method."
+      "An account already exists with this email using another sign-in method.",
+
+    "auth/invalid-api-key":
+      "Firebase API configuration is invalid. Please check your settings.",
+
+    "auth/web-storage-unsupported":
+      "Your browser does not support the storage needed for sign-in.",
+
+    "auth/operation-not-supported-in-this-environment":
+      "Google sign-in is not supported in this browser environment."
   };
 
-  return errors[error.code] ||
-    "Authentication failed. Please try again.";
+  return messages[error.code] ||
+    "Something went wrong. Please try again.";
 }
 
-// REDIRECT AFTER SUCCESS
-function redirectAfterLogin() {
-  showMessage("Welcome to Vision Eyewear! Redirecting...", "success");
+// ==========================================
+// SUCCESSFUL AUTHENTICATION
+// ==========================================
+
+function redirectToLandingPage() {
+  showMessage(
+    "Authentication successful. Welcome to Vision Eyewear!",
+    "success"
+  );
 
   setTimeout(() => {
     window.location.replace(LANDING_PAGE);
   }, 1000);
 }
 
-// EMAIL SIGN UP / SIGN IN
-authForm.addEventListener("submit", async event => {
+// ==========================================
+// EMAIL SIGNUP / SIGNIN
+// ==========================================
+
+elements.form.addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (busy) return;
+  if (isLoading) return;
 
   clearMessage();
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-  const fullName = nameInput.value.trim();
+  const email = elements.email.value.trim();
+  const password = elements.password.value;
+  const fullName = elements.name.value.trim();
 
-  if (mode === "signup") {
+  if (!email || !password) {
+    showMessage("Please complete your email and password.");
+    return;
+  }
+
+  if (currentMode === "signup") {
     if (!fullName) {
       showMessage("Please enter your full name.");
       return;
     }
 
-    if (password !== confirmInput.value) {
-      showMessage("Passwords do not match.");
+    if (password.length < 6) {
+      showMessage("Your password must have at least 6 characters.");
       return;
     }
 
-    if (password.length < 6) {
-      showMessage("Password must contain at least 6 characters.");
+    if (password !== elements.confirmPassword.value) {
+      showMessage("Your passwords do not match.");
       return;
     }
   }
@@ -239,14 +326,15 @@ authForm.addEventListener("submit", async event => {
   try {
     await setPersistence(auth, browserLocalPersistence);
 
-    if (mode === "signup") {
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+    if (currentMode === "signup") {
+      const userCredential =
+        await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
 
-      await updateProfile(result.user, {
+      await updateProfile(userCredential.user, {
         displayName: fullName
       });
 
@@ -258,17 +346,21 @@ authForm.addEventListener("submit", async event => {
       );
     }
 
-    redirectAfterLogin();
+    redirectToLandingPage();
 
   } catch (error) {
-    showMessage(friendlyError(error));
+    showMessage(getFriendlyError(error));
     setLoading(false);
   }
 });
 
-// GOOGLE SIGN IN
-googleBtn.addEventListener("click", async () => {
-  if (busy) return;
+// ==========================================
+// GOOGLE SIGN-IN
+// REDIRECT METHOD
+// ==========================================
+
+elements.google.addEventListener("click", async () => {
+  if (isLoading) return;
 
   clearMessage();
   setLoading(true);
@@ -278,27 +370,44 @@ googleBtn.addEventListener("click", async () => {
 
     await signInWithRedirect(auth, googleProvider);
 
+    // Browser navigates to Google for authentication.
+    // Do not redirect manually here.
+
   } catch (error) {
-    showMessage(friendlyError(error));
+    showMessage(getFriendlyError(error));
     setLoading(false);
   }
 });
 
-// HANDLE GOOGLE REDIRECT RESULT
+// ==========================================
+// HANDLE GOOGLE REDIRECT RETURN
+// ==========================================
+
 async function handleGoogleRedirect() {
   try {
     const result = await getRedirectResult(auth);
 
     if (result && result.user) {
-      redirectAfterLogin();
+      redirectToLandingPage();
+      return;
     }
 
   } catch (error) {
-    setLoading(false);
-    showMessage(friendlyError(error));
+    showMessage(getFriendlyError(error));
   }
+
+  setLoading(false);
 }
 
-// STARTUP
-setMode("signup");
-handleGoogleRedirect();
+// ==========================================
+// INITIALIZE PAGE
+// ==========================================
+
+async function initializeAuthPage() {
+  setMode("signup");
+
+  // Wait for Firebase to finish checking the Google redirect.
+  await handleGoogleRedirect();
+}
+
+initializeAuthPage();
