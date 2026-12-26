@@ -6,12 +6,14 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   GoogleAuthProvider,
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   updateProfile,
   setPersistence,
   browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyCcVDwW4diCxEZRqetqmS9cSRj21_GiaHg",
   authDomain: "joylenfaye-9b318.firebaseapp.com",
@@ -25,14 +27,16 @@ const firebaseConfig = {
 const LANDING_PAGE =
   "https://sites.google.com/view/joylen-faye-n-sacol/home";
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
 
+const provider = new GoogleAuthProvider();
 provider.setCustomParameters({
   prompt: "select_account"
 });
 
+// ELEMENTS
 const authForm = document.getElementById("authForm");
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
@@ -47,6 +51,7 @@ const signinTab = document.getElementById("signinTab");
 
 const formTitle = document.getElementById("formTitle");
 const formSubtitle = document.getElementById("formSubtitle");
+
 const submitBtn = document.getElementById("submitBtn");
 const googleBtn = document.getElementById("googleBtn");
 
@@ -57,6 +62,7 @@ const messageBox = document.getElementById("message");
 let mode = "signup";
 let busy = false;
 
+// MESSAGE
 function showMessage(message, type = "error") {
   messageBox.textContent = message;
   messageBox.className = `message show ${type}`;
@@ -67,8 +73,10 @@ function clearMessage() {
   messageBox.className = "message";
 }
 
+// LOADING
 function setLoading(loading) {
   busy = loading;
+
   submitBtn.disabled = loading;
   googleBtn.disabled = loading;
 
@@ -77,8 +85,13 @@ function setLoading(loading) {
     : mode === "signup"
       ? "CREATE ACCOUNT"
       : "SIGN IN";
+
+  googleBtn.innerHTML = loading
+    ? "CONNECTING TO GOOGLE..."
+    : `<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""> Continue with Google`;
 }
 
+// SWITCH SIGNUP / SIGNIN
 function setMode(newMode) {
   if (busy) return;
 
@@ -96,19 +109,25 @@ function setMode(newMode) {
   signupTab.classList.toggle("active", isSignup);
   signinTab.classList.toggle("active", !isSignup);
 
-  formTitle.textContent = isSignup ? "Create Account" : "Welcome Back";
+  formTitle.textContent = isSignup
+    ? "Create Account"
+    : "Welcome Back";
 
   formSubtitle.textContent = isSignup
     ? "Discover a clearer perspective. Join the Vision community."
     : "Sign in to continue your Vision experience.";
 
-  submitBtn.textContent = isSignup ? "CREATE ACCOUNT" : "SIGN IN";
+  submitBtn.textContent = isSignup
+    ? "CREATE ACCOUNT"
+    : "SIGN IN";
 
   switchText.firstChild.textContent = isSignup
     ? "Already have an account? "
     : "New to Vision Eyewear? ";
 
-  switchModeBtn.textContent = isSignup ? "Sign in" : "Create account";
+  switchModeBtn.textContent = isSignup
+    ? "Sign in"
+    : "Create account";
 }
 
 signupTab.addEventListener("click", () => setMode("signup"));
@@ -118,6 +137,7 @@ switchModeBtn.addEventListener("click", () => {
   setMode(mode === "signup" ? "signin" : "signup");
 });
 
+// SHOW / HIDE PASSWORD
 document.querySelectorAll(".toggle-password").forEach(button => {
   button.addEventListener("click", () => {
     const input = document.getElementById(button.dataset.target);
@@ -128,12 +148,13 @@ document.querySelectorAll(".toggle-password").forEach(button => {
   });
 });
 
+// FRIENDLY FIREBASE ERRORS
 function friendlyError(error) {
-  const code = error.code || "";
+  console.error("Firebase error:", error);
 
   const errors = {
     "auth/email-already-in-use":
-      "This email already has an account. Please sign in instead.",
+      "This email already has an account. Please sign in.",
 
     "auth/invalid-email":
       "Please enter a valid email address.",
@@ -142,44 +163,47 @@ function friendlyError(error) {
       "Your password must contain at least 6 characters.",
 
     "auth/user-not-found":
-      "No account was found with this email. Please sign up first.",
+      "No account was found. Please sign up first.",
 
     "auth/wrong-password":
-      "Incorrect email or password. Please try again.",
+      "Incorrect email or password.",
 
     "auth/invalid-credential":
-      "Your email or password is incorrect. Please try again.",
-
-    "auth/popup-closed-by-user":
-      "Google sign-in was closed before completion.",
-
-    "auth/popup-blocked":
-      "Your browser blocked the Google sign-in popup. Allow popups and try again.",
+      "Your email or password is incorrect.",
 
     "auth/unauthorized-domain":
-      "This website domain is not authorized in Firebase Authentication.",
-
-    "auth/network-request-failed":
-      "Network error. Check your internet connection and try again.",
-
-    "auth/too-many-requests":
-      "Too many attempts. Please wait a little before trying again.",
+      "Your Vercel domain is not authorized in Firebase.",
 
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase."
+      "Google or Email authentication is not enabled in Firebase.",
+
+    "auth/network-request-failed":
+      "Network error. Please check your internet connection.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later.",
+
+    "auth/account-exists-with-different-credential":
+      "An account already exists with this email using another sign-in method.",
+
+    "auth/invalid-api-key":
+      "Your Firebase API key is invalid. Check your Firebase configuration."
   };
 
-  return errors[code] || "Something went wrong. Please try again.";
+  return errors[error.code] ||
+    `Sign-in failed: ${error.message || "Please try again."}`;
 }
 
-async function redirectAfterLogin() {
-  showMessage("Authentication successful. Redirecting...", "success");
+// SUCCESSFUL LOGIN
+function redirectAfterLogin() {
+  showMessage("Successfully signed in! Redirecting...", "success");
 
   setTimeout(() => {
     window.location.replace(LANDING_PAGE);
-  }, 700);
+  }, 1000);
 }
 
+// EMAIL SIGNUP AND SIGNIN
 authForm.addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -190,11 +214,6 @@ authForm.addEventListener("submit", async event => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
   const fullName = nameInput.value.trim();
-
-  if (!email || !password) {
-    showMessage("Please complete the required fields.");
-    return;
-  }
 
   if (mode === "signup") {
     if (!fullName) {
@@ -208,7 +227,7 @@ authForm.addEventListener("submit", async event => {
     }
 
     if (password.length < 6) {
-      showMessage("Your password must contain at least 6 characters.");
+      showMessage("Password must contain at least 6 characters.");
       return;
     }
   }
@@ -230,18 +249,22 @@ authForm.addEventListener("submit", async event => {
       });
 
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
     }
 
-    await redirectAfterLogin();
+    redirectAfterLogin();
 
   } catch (error) {
-    console.error("Email authentication error:", error);
     showMessage(friendlyError(error));
     setLoading(false);
   }
 });
 
+// GOOGLE SIGN-IN USING REDIRECT
 googleBtn.addEventListener("click", async () => {
   if (busy) return;
 
@@ -251,15 +274,29 @@ googleBtn.addEventListener("click", async () => {
   try {
     await setPersistence(auth, browserLocalPersistence);
 
-    await signInWithPopup(auth, provider);
-
-    await redirectAfterLogin();
+    await signInWithRedirect(auth, provider);
 
   } catch (error) {
-    console.error("Google authentication error:", error);
     showMessage(friendlyError(error));
     setLoading(false);
   }
 });
 
+// CHECK GOOGLE REDIRECT RESULT
+async function checkGoogleRedirect() {
+  try {
+    const result = await getRedirectResult(auth);
+
+    if (result && result.user) {
+      redirectAfterLogin();
+    }
+
+  } catch (error) {
+    setLoading(false);
+    showMessage(friendlyError(error));
+  }
+}
+
+// INITIALIZE
 setMode("signup");
+checkGoogleRedirect();
