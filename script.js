@@ -5,9 +5,6 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
   setPersistence,
   browserLocalPersistence,
   updateProfile
@@ -33,11 +30,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({
-  prompt: "select_account"
-});
 
 // =====================================
 // WEBSITE SETTINGS
@@ -67,7 +59,6 @@ const el = {
   formSubtitle: document.getElementById("formSubtitle"),
 
   submitBtn: document.getElementById("submitBtn"),
-  googleBtn: document.getElementById("googleBtn"),
 
   switchText: document.getElementById("switchText"),
   switchMode: document.getElementById("switchMode"),
@@ -75,7 +66,10 @@ const el = {
   message: document.getElementById("message")
 };
 
-// Check that the HTML and JavaScript match.
+// =====================================
+// VERIFY HTML ELEMENTS
+// =====================================
+
 for (const [key, element] of Object.entries(el)) {
   if (!element) {
     throw new Error(`Missing HTML element: ${key}`);
@@ -111,7 +105,6 @@ function setLoading(status, text = "") {
   isLoading = status;
 
   el.submitBtn.disabled = status;
-  el.googleBtn.disabled = status;
   el.signupTab.disabled = status;
   el.signinTab.disabled = status;
   el.switchMode.disabled = status;
@@ -170,6 +163,10 @@ function setMode(mode) {
   el.form.reset();
 }
 
+// =====================================
+// MODE BUTTONS
+// =====================================
+
 el.signupTab.addEventListener("click", () => {
   if (!isLoading) setMode("signup");
 });
@@ -202,7 +199,7 @@ document.querySelectorAll(".toggle-password").forEach(button => {
 });
 
 // =====================================
-// FIREBASE ERROR MESSAGES
+// FIREBASE ERROR HANDLING
 // =====================================
 
 function getFriendlyError(error) {
@@ -214,7 +211,7 @@ function getFriendlyError(error) {
       return "Please enter a valid email address.";
 
     case "auth/weak-password":
-      return "Your password must contain at least 6 characters.";
+      return "Password must contain at least 6 characters.";
 
     case "auth/user-not-found":
     case "auth/wrong-password":
@@ -224,23 +221,20 @@ function getFriendlyError(error) {
     case "auth/user-disabled":
       return "This account has been disabled.";
 
-    case "auth/popup-blocked":
-      return "The sign-in window was blocked. Please allow sign-in and try again.";
-
     case "auth/unauthorized-domain":
-      return "This website domain is not authorized in Firebase.";
+      return "Your website domain is not authorized in Firebase.";
 
     case "auth/operation-not-allowed":
-      return "This sign-in method is not enabled in Firebase Authentication.";
+      return "Email and Password authentication is not enabled.";
 
     case "auth/network-request-failed":
       return "Network error. Check your internet connection.";
 
     case "auth/too-many-requests":
-      return "Too many attempts. Please wait and try again.";
+      return "Too many attempts. Please try again later.";
 
     case "auth/invalid-api-key":
-      return "Firebase API key is invalid. Check your Firebase configuration.";
+      return "Invalid Firebase API key. Check your configuration.";
 
     default:
       return error.message || "Something went wrong. Please try again.";
@@ -248,11 +242,14 @@ function getFriendlyError(error) {
 }
 
 // =====================================
-// REDIRECT AFTER AUTHENTICATION
+// REDIRECT
 // =====================================
 
 function redirectToLanding() {
-  showMessage("Authentication successful. Redirecting...", "success");
+  showMessage(
+    "Authentication successful. Redirecting...",
+    "success"
+  );
 
   setTimeout(() => {
     window.location.replace(LANDING_PAGE);
@@ -276,7 +273,7 @@ el.form.addEventListener("submit", async event => {
   const confirmPassword = el.confirmPassword.value;
 
   if (!email || !password) {
-    showMessage("Please complete your email and password.", "error");
+    showMessage("Please enter your email and password.", "error");
     return;
   }
 
@@ -299,49 +296,51 @@ el.form.addEventListener("submit", async event => {
     }
   }
 
-  setLoading(true, currentMode === "signup"
-    ? "CREATING ACCOUNT..."
-    : "SIGNING IN..."
+  setLoading(
+    true,
+    currentMode === "signup"
+      ? "CREATING ACCOUNT..."
+      : "SIGNING IN..."
   );
 
   try {
     await setPersistence(auth, browserLocalPersistence);
 
     if (currentMode === "signup") {
-      const userCredential = await createUserWithEmailAndPassword(
+      const credential = await createUserWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      // Profile update is separate so a profile error
-      // does not hide a successfully created account.
       try {
-        await updateProfile(userCredential.user, {
+        await updateProfile(credential.user, {
           displayName: name
         });
       } catch (profileError) {
         console.error("Profile update error:", profileError);
       }
 
-      console.log("Account created:", userCredential.user.uid);
+      console.log("Account created successfully.");
+      console.log("Firebase UID:", credential.user.uid);
 
       redirectToLanding();
 
     } else {
-      const userCredential = await signInWithEmailAndPassword(
+      const credential = await signInWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      console.log("User signed in:", userCredential.user.uid);
+      console.log("Login successful.");
+      console.log("Firebase UID:", credential.user.uid);
 
       redirectToLanding();
     }
 
   } catch (error) {
-    console.error("Authentication error:", error);
+    console.error("Firebase authentication error:", error);
 
     showMessage(getFriendlyError(error), "error");
     setLoading(false);
@@ -349,63 +348,17 @@ el.form.addEventListener("submit", async event => {
 });
 
 // =====================================
-// GOOGLE SIGN-IN
-// =====================================
-
-el.googleBtn.addEventListener("click", async () => {
-  if (isLoading) return;
-
-  clearMessage();
-  setLoading(true, "CONNECTING TO GOOGLE...");
-
-  try {
-    await setPersistence(auth, browserLocalPersistence);
-
-    await signInWithRedirect(auth, googleProvider);
-
-  } catch (error) {
-    console.error("Google sign-in error:", error);
-
-    showMessage(getFriendlyError(error), "error");
-    setLoading(false);
-  }
-});
-
-// =====================================
-// PROCESS GOOGLE REDIRECT RESULT
-// =====================================
-
-async function processGoogleRedirect() {
-  try {
-    const result = await getRedirectResult(auth);
-
-    if (result && result.user) {
-      console.log("Google sign-in successful:", result.user.uid);
-      redirectToLanding();
-    }
-
-  } catch (error) {
-    console.error("Google redirect error:", error);
-
-    showMessage(getFriendlyError(error), "error");
-    setLoading(false);
-  }
-}
-
-// =====================================
-// INITIALIZE AUTHENTICATION
+// INITIALIZE
 // =====================================
 
 async function initializeAuthentication() {
   try {
-    setMode("signup");
-
     await setPersistence(auth, browserLocalPersistence);
 
-    await processGoogleRedirect();
+    setMode("signup");
 
-    console.log("VISION EYEWEAR Firebase initialized.");
-    console.log("Firebase project:", auth.app.options.projectId);
+    console.log("VISION EYEWEAR authentication ready.");
+    console.log("Connected Firebase project:", app.options.projectId);
 
   } catch (error) {
     console.error("Firebase initialization error:", error);
