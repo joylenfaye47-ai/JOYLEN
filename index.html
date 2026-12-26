@@ -4,269 +4,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f6f1">
-  <meta name="description" content="VISION EYEWEAR — See the world differently. Discover clarity, character, and confidence.">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="VISION EYEWEAR — Discover timeless eyewear and refined vision.">
   <title>VISION EYEWEAR | Your Account</title>
 
-  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --cream: #f8f6f1;
-      --white: #ffffff;
-      --dark: #26251f;
-      --muted: #858176;
-      --gold: #ad9567;
-      --line: #e9e5dc;
-      --soft: #f2efe8;
-    }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       min-height: 100vh;
-      background: var(--cream);
-      color: var(--dark);
+      background: #f8f5ef;
+      color: #27251f;
       font-family: "DM Sans", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
     }
 
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .page {
-      min-height: 100vh;
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 680px;
       display: grid;
-      grid-template-columns: 1.04fr 0.96fr;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(48, 39, 24, .10);
+      animation: appear .7s ease;
     }
 
-    /* LEFT VISUAL */
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .visual {
       position: relative;
-      min-height: 100vh;
-      overflow: hidden;
+      min-height: 680px;
       background:
-        linear-gradient(
-          180deg,
-          rgba(20, 19, 17, .12) 0%,
-          rgba(20, 19, 17, .18) 35%,
-          rgba(20, 19, 17, .75) 100%
-        ),
+        linear-gradient(rgba(24, 22, 18, .12), rgba(24, 22, 18, .45)),
         url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1800&q=90")
-        center center / cover no-repeat;
+        center / cover;
       display: flex;
       align-items: flex-end;
-      padding: 75px 65px;
+      padding: 55px;
       color: white;
     }
 
-    .visual::after {
-      content: "";
-      position: absolute;
-      inset: 20px;
-      border: 1px solid rgba(255,255,255,.18);
-      pointer-events: none;
-    }
-
-    .visual-brand {
-      position: absolute;
-      top: 48px;
-      left: 65px;
-      z-index: 1;
-      font-size: 12px;
-      letter-spacing: 5px;
-      font-weight: 600;
-    }
-
     .visual-content {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-      animation: fadeUp 1s ease both;
+      max-width: 390px;
     }
 
-    .visual-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 9px;
-      letter-spacing: 3px;
-      margin-bottom: 24px;
-      color: rgba(255,255,255,.8);
-    }
-
-    .visual-eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: var(--gold);
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      color: #e4d3a9;
     }
 
     .visual h1 {
       font-family: "Playfair Display", serif;
-      font-size: clamp(48px, 5.3vw, 76px);
-      line-height: 1.04;
+      font-size: clamp(42px, 5vw, 65px);
       font-weight: 400;
-      letter-spacing: -1.5px;
-      margin-bottom: 22px;
+      line-height: 1.08;
+      margin-bottom: 18px;
     }
 
-    .visual h1 span {
-      color: #d7c4a1;
-      font-style: italic;
-    }
-
-    .visual-description {
-      font-size: 12px;
+    .visual p {
+      font-size: 13px;
       line-height: 1.9;
-      letter-spacing: 1.7px;
-      color: rgba(255,255,255,.76);
+      color: rgba(255,255,255,.83);
     }
-
-    .visual-bottom {
-      position: absolute;
-      bottom: 35px;
-      right: 65px;
-      z-index: 1;
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: rgba(255,255,255,.65);
-    }
-
-    /* RIGHT SIDE */
 
     .form-side {
-      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 55px 35px;
-      background: var(--cream);
+      padding: 55px 45px;
     }
 
-    .auth-card {
+    .auth-box {
       width: 100%;
-      max-width: 420px;
-      animation: fadeUp .8s ease both;
+      max-width: 370px;
     }
 
-    .mobile-brand {
-      display: none;
+    .brand {
       text-align: center;
-      font-size: 11px;
-      letter-spacing: 4px;
-      font-weight: 700;
       margin-bottom: 40px;
     }
 
-    .top-label {
-      text-align: center;
-      font-size: 9px;
-      letter-spacing: 4px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 19px;
-    }
-
-    .form-title {
+    .brand-mark {
       font-family: "Playfair Display", serif;
-      font-size: 42px;
-      font-weight: 400;
-      line-height: 1.15;
-      text-align: center;
-      letter-spacing: -.5px;
-      margin-bottom: 12px;
+      font-size: 36px;
+      letter-spacing: 5px;
+      color: #9d8250;
+      margin-bottom: 8px;
     }
 
-    .form-subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      margin-bottom: 34px;
+    .brand-name {
+      font-size: 10px;
+      letter-spacing: 5px;
+      font-weight: 700;
     }
 
-    /* TABS */
+    .brand-caption {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #a28c68;
+      margin-top: 9px;
+    }
 
     .tabs {
-      display: flex;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #e9e4da;
+      margin-bottom: 32px;
     }
 
     .tab {
-      flex: 1;
-      padding: 15px 8px;
       border: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      background: transparent;
-      color: #a39d91;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
+      background: none;
+      padding: 14px 5px;
       cursor: pointer;
-      transition: .25s ease;
-    }
-
-    .tab:hover {
-      color: var(--dark);
+      color: #999;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: .25s;
     }
 
     .tab.active {
-      color: var(--dark);
-      border-bottom-color: var(--gold);
+      color: #9d8250;
+      border-color: #9d8250;
     }
 
-    /* MESSAGE */
+    .heading {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
 
-    .message {
-      display: none;
-      padding: 13px 15px;
-      margin-bottom: 19px;
-      font-size: 11px;
+    .subtitle {
+      font-size: 12px;
+      color: #89857e;
       line-height: 1.7;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      background: white;
+      margin-bottom: 28px;
     }
-
-    .message.show {
-      display: block;
-      animation: fadeUp .3s ease;
-    }
-
-    .message.error {
-      color: #963e37;
-      border-color: #e8cbc6;
-      background: #fff8f7;
-    }
-
-    .message.success {
-      color: #416d4d;
-      border-color: #c9ddcc;
-      background: #f7fff8;
-    }
-
-    /* INPUTS */
 
     .field {
       margin-bottom: 18px;
@@ -274,35 +170,29 @@
 
     .field label {
       display: block;
-      font-size: 9px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
       font-weight: 700;
-      letter-spacing: 1.8px;
       margin-bottom: 9px;
-      color: #555148;
+      color: #625d54;
     }
 
     .field input {
-      display: block;
       width: 100%;
-      height: 51px;
-      padding: 0 15px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      color: var(--dark);
-      font-size: 12px;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #e6e0d6;
+      background: #fdfcf9;
       outline: none;
-      transition: border .25s, box-shadow .25s;
-    }
-
-    .field input::placeholder {
-      color: #b2ada4;
-      font-size: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #292720;
+      transition: .2s;
     }
 
     .field input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(173,149,103,.09);
+      border-color: #a58a56;
+      box-shadow: 0 0 0 3px rgba(165,138,86,.08);
     }
 
     .password-wrap {
@@ -315,283 +205,179 @@
 
     .toggle-password {
       position: absolute;
-      right: 14px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 1px;
+      background: none;
+      color: #9b8359;
+      font-size: 10px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .toggle-password:hover {
-      color: var(--gold);
+    .message {
+      display: none;
+      padding: 12px 14px;
+      margin: 0 0 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      border-radius: 3px;
     }
 
-    /* PRIMARY BUTTON */
+    .message.show {
+      display: block;
+    }
 
-    .primary-btn {
+    .message.error {
+      background: #fff0ed;
+      color: #a43d2e;
+    }
+
+    .message.success {
+      background: #eef7ed;
+      color: #376b3b;
+    }
+
+    .submit-btn {
       width: 100%;
-      height: 53px;
-      margin-top: 7px;
-      background: var(--dark);
+      height: 50px;
+      background: #9d8250;
       color: white;
-      border: 1px solid var(--dark);
-      border-radius: 2px;
+      border: 1px solid #9d8250;
+      font-family: inherit;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2.5px;
       cursor: pointer;
-      transition: .3s ease;
+      transition: .3s;
+      margin-top: 5px;
     }
 
-    .primary-btn:hover:not(:disabled) {
-      background: var(--gold);
-      border-color: var(--gold);
-      transform: translateY(-2px);
+    .submit-btn:hover {
+      background: #79633b;
+      border-color: #79633b;
     }
 
-    .primary-btn:disabled,
-    .google-btn:disabled {
-      opacity: .6;
-      cursor: wait;
-      transform: none;
+    button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
     }
 
-    /* DIVIDER */
-
-    .divider {
+    .separator {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin: 24px 0;
-      color: #a7a195;
-      font-size: 9px;
-      letter-spacing: 2px;
-      white-space: nowrap;
+      color: #aaa39a;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin: 25px 0;
     }
 
-    .divider::before,
-    .divider::after {
+    .separator::before,
+    .separator::after {
       content: "";
-      flex: 1;
       height: 1px;
-      background: var(--line);
+      background: #e9e4da;
+      flex: 1;
     }
-
-    /* GOOGLE BUTTON */
 
     .google-btn {
+      width: 100%;
+      height: 49px;
+      background: white;
+      border: 1px solid #e5dfd5;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 13px;
-      width: 100%;
-      height: 52px;
-      background: white;
-      color: #393831;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      font-size: 11px;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 600;
+      color: #39362f;
       cursor: pointer;
-      transition: .25s ease;
+      transition: .25s;
     }
 
-    .google-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-      background: #fffefa;
-      transform: translateY(-1px);
+    .google-btn:hover {
+      border-color: #a58a56;
+      background: #fdfcf9;
     }
 
     .google-btn img {
       width: 17px;
       height: 17px;
-      object-fit: contain;
     }
-
-    /* FOOTER */
 
     .switch-text {
       text-align: center;
-      margin-top: 27px;
-      color: var(--muted);
       font-size: 11px;
+      color: #8c877e;
+      margin-top: 27px;
     }
 
     .switch-text button {
       border: none;
-      background: transparent;
-      color: var(--dark);
-      font-size: 11px;
+      background: none;
+      color: #9d8250;
       font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 3px;
       cursor: pointer;
-      margin-left: 3px;
-    }
-
-    .switch-text button:hover {
-      color: var(--gold);
+      font-family: inherit;
+      margin-left: 4px;
     }
 
     .back-link {
       display: block;
-      width: fit-content;
-      margin: 33px auto 0;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 1.8px;
+      text-align: center;
+      color: #8c877e;
       text-decoration: none;
-      transition: color .2s;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-top: 30px;
+      transition: .2s;
     }
 
     .back-link:hover {
-      color: var(--gold);
+      color: #9d8250;
     }
 
-    .footer-note {
+    .footer {
       text-align: center;
-      margin-top: 24px;
-      color: #aaa49a;
-      font-size: 8px;
-      letter-spacing: 2.5px;
+      font-size: 9px;
+      color: #b0a99e;
+      letter-spacing: 2px;
+      margin-top: 35px;
     }
 
-    [hidden] {
-      display: none !important;
-    }
-
-    /* ANIMATION */
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
+    @media (max-width: 760px) {
+      body {
+        padding: 15px;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
 
-    /* TABLET */
-
-    @media (max-width: 900px) {
-      .page {
-        grid-template-columns: .9fr 1.1fr;
+      .container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
       }
 
       .visual {
-        padding: 45px 35px;
-      }
-
-      .visual-brand {
-        left: 40px;
+        min-height: 230px;
+        padding: 28px;
       }
 
       .visual h1 {
-        font-size: 53px;
+        font-size: 38px;
       }
 
-      .visual-bottom {
-        right: 35px;
-      }
-
-      .form-side {
-        padding: 45px 25px;
-      }
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-      .page {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .visual {
-        min-height: 265px;
-        padding: 35px 30px;
-        background-position: center 45%;
-      }
-
-      .visual::after {
-        inset: 12px;
-      }
-
-      .visual-brand {
-        top: 28px;
-        left: 30px;
-        font-size: 10px;
-        letter-spacing: 3px;
-      }
-
-      .visual-content {
-        max-width: 360px;
-      }
-
-      .visual-eyebrow {
-        margin-bottom: 13px;
-        font-size: 8px;
-      }
-
-      .visual h1 {
-        font-size: 43px;
-        margin-bottom: 13px;
-      }
-
-      .visual-description {
-        font-size: 9px;
-        letter-spacing: 1.4px;
-      }
-
-      .visual-bottom {
-        display: none;
+      .visual p {
+        font-size: 11px;
       }
 
       .form-side {
-        min-height: auto;
-        padding: 47px 25px 40px;
+        padding: 40px 25px;
       }
 
-      .auth-card {
-        max-width: 430px;
-      }
-
-      .form-title {
-        font-size: 37px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .visual {
-        min-height: 235px;
-      }
-
-      .visual h1 {
-        font-size: 37px;
-      }
-
-      .form-side {
-        padding: 38px 19px;
-      }
-
-      .form-title {
-        font-size: 34px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+      .brand {
+        margin-bottom: 30px;
       }
     }
   </style>
@@ -599,254 +385,97 @@
 
 <body>
 
-  <main class="page">
+  <main class="container">
 
-    <!-- LEFT IMAGE PANEL -->
     <section class="visual">
-
-      <div class="visual-brand">
-        VISION EYEWEAR
-      </div>
-
       <div class="visual-content">
-
-        <div class="visual-eyebrow">
-          THE ART OF SEEING
-        </div>
-
-        <h1>
-          See the world <span>differently.</span>
-        </h1>
-
-        <p class="visual-description">
-          CLARITY. CHARACTER. CONFIDENCE.
+        <div class="eyebrow">THE ART OF SEEING</div>
+        <h1>See the world differently.</h1>
+        <p>
+          Discover timeless eyewear, thoughtful details,
+          and a refined expression of personal style.
         </p>
-
       </div>
-
-      <div class="visual-bottom">
-        A CLEARER PERSPECTIVE
-      </div>
-
     </section>
 
-    <!-- RIGHT AUTHENTICATION PANEL -->
     <section class="form-side">
+      <div class="auth-box">
 
-      <div class="auth-card">
+        <header class="brand">
+          <div class="brand-mark">V</div>
+          <div class="brand-name">VISION EYEWEAR</div>
+          <div class="brand-caption">TIMELESS VISION. REFINED STYLE.</div>
+        </header>
 
-        <div class="mobile-brand">
-          VISION EYEWEAR
+        <div class="tabs">
+          <button class="tab active" id="signupTab" type="button">SIGN UP</button>
+          <button class="tab" id="signinTab" type="button">SIGN IN</button>
         </div>
 
-        <div class="top-label">
-          WELCOME TO VISION
-        </div>
-
-        <h2 class="form-title" id="formTitle">
-          Create Account
-        </h2>
-
-        <p class="form-subtitle" id="formSubtitle">
-          Discover a clearer perspective. Join the Vision community.
+        <h2 class="heading" id="formTitle">Create your account</h2>
+        <p class="subtitle" id="formSubtitle">
+          Join VISION EYEWEAR and discover a new perspective.
         </p>
 
-        <!-- SIGNUP / SIGNIN TABS -->
-        <div class="tabs">
+        <div class="message" id="message" role="status" aria-live="polite"></div>
 
-          <button
-            class="tab active"
-            id="signupTab"
-            type="button"
-          >
-            SIGN UP
-          </button>
-
-          <button
-            class="tab"
-            id="signinTab"
-            type="button"
-          >
-            SIGN IN
-          </button>
-
-        </div>
-
-        <!-- FIREBASE MESSAGE -->
-        <div
-          class="message"
-          id="message"
-          role="status"
-          aria-live="polite"
-        ></div>
-
-        <!-- AUTHENTICATION FORM -->
         <form id="authForm" novalidate>
 
-          <!-- FULL NAME -->
           <div class="field" id="nameField">
-
-            <label for="name">
-              FULL NAME
-            </label>
-
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              maxlength="80"
-              required
-            >
-
+            <label for="name">FULL NAME</label>
+            <input type="text" id="name" placeholder="Enter your full name" autocomplete="name">
           </div>
 
-          <!-- EMAIL -->
           <div class="field">
-
-            <label for="email">
-              EMAIL ADDRESS
-            </label>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="name@example.com"
-              autocomplete="email"
-              required
-            >
-
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
           </div>
 
-          <!-- PASSWORD -->
           <div class="field">
-
-            <label for="password">
-              PASSWORD
-            </label>
-
+            <label for="password">PASSWORD</label>
             <div class="password-wrap">
-
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                minlength="6"
-                required
-              >
-
-              <button
-                class="toggle-password"
-                type="button"
-                data-target="password"
-                aria-label="Show or hide password"
-              >
-                SHOW
-              </button>
-
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="new-password" required>
+              <button class="toggle-password" type="button" data-target="password">SHOW</button>
             </div>
-
           </div>
 
-          <!-- CONFIRM PASSWORD -->
           <div class="field" id="confirmField">
-
-            <label for="confirmPassword">
-              CONFIRM PASSWORD
-            </label>
-
+            <label for="confirmPassword">CONFIRM PASSWORD</label>
             <div class="password-wrap">
-
-              <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                placeholder="Confirm your password"
-                autocomplete="new-password"
-                minlength="6"
-                required
-              >
-
-              <button
-                class="toggle-password"
-                type="button"
-                data-target="confirmPassword"
-                aria-label="Show or hide confirmation password"
-              >
-                SHOW
-              </button>
-
+              <input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password">
+              <button class="toggle-password" type="button" data-target="confirmPassword">SHOW</button>
             </div>
-
           </div>
 
-          <!-- SUBMIT -->
-          <button
-            class="primary-btn"
-            id="submitBtn"
-            type="submit"
-          >
+          <button class="submit-btn" id="submitBtn" type="submit">
             CREATE ACCOUNT
           </button>
 
         </form>
 
-        <!-- DIVIDER -->
-        <div class="divider">
-          OR CONTINUE WITH
-        </div>
+        <div class="separator">OR CONTINUE WITH</div>
 
-        <!-- GOOGLE SIGN-IN -->
-        <button
-          class="google-btn"
-          id="googleBtn"
-          type="button"
-        >
-
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt=""
-          >
-
+        <button class="google-btn" id="googleBtn" type="button">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
           <span>Continue with Google</span>
-
         </button>
 
-        <!-- MODE SWITCH -->
         <p class="switch-text" id="switchText">
           Already have an account?
-
-          <button
-            id="switchMode"
-            type="button"
-          >
-            Sign in
-          </button>
+          <button id="switchMode" type="button">Sign in</button>
         </p>
 
-        <!-- BACK TO LANDING PAGE -->
-        <a
-          class="back-link"
-          href="https://sites.google.com/view/joylen-faye-n-sacol/home"
-        >
-          ← BACK TO VISION EYEWEAR
+        <a class="back-link" href="https://sites.google.com/view/joylen-faye-n-sacol/home">
+          ← BACK TO HOME
         </a>
 
-        <p class="footer-note">
-          CLARITY IN EVERY DETAIL.
-        </p>
+        <div class="footer">VISION EYEWEAR · SEE BEYOND</div>
 
       </div>
-
     </section>
 
   </main>
 
-  <!-- FIREBASE AUTHENTICATION SCRIPT -->
   <script type="module" src="./script.js"></script>
 
 </body>
